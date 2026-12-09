@@ -154,7 +154,8 @@ uk:{pv:'ПОПЕРЕДНІЙ ПЕРЕГЛЯД – не опубліковано.
 function T(k,v){ if(k==='__start') return D(2027,5,10,true); var s=(I[LANG]||I.de)[k]; if(s==null) s=I.de[k]; return String(s).replace(/\{(\w+)\}/g,function(_,x){ return v&&v[x]!=null?v[x]:''; }); }
 function D(y,m,d,wd){ return new Intl.DateTimeFormat(LOC[LANG],{weekday:wd?'long':undefined,day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d))); }
 var PAGE=document.body.getAttribute('data-page'), LIGA=PAGE==='main'?'alle':ST_LIGA;
-var URLS={main:ST_SITE+'/defi-liga',heerdt:ST_SITE+'/defi-liga-heerdt',wetten:ST_SITE+'/defi-liga-wetten'};
+var SITE='https://www.serdartennis.com'; /* eigene Domain: kein Umweg über die alte wixsite-Adresse (Weiterleitung, Neuladen) */
+var URLS={main:SITE+'/defi-liga',heerdt:SITE+'/defi-liga-heerdt',wetten:SITE+'/defi-liga-wetten'};
 function render(){
   document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
   var v={start:D(2027,5,10),aug:D(2027,8,16),end:D(2027,9,18),date:D(2027,9,25,true),liga:LIGA};
