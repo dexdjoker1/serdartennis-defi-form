@@ -2,10 +2,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--cream);color:var(--ink);font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.lsw{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:960px;margin:0 auto;padding:10px 16px 0}
-.lsw svg{width:15px;height:15px;stroke:var(--olive);fill:none;stroke-width:1.7;margin-right:4px}
-.lsw button{font:500 11.5px Poppins,sans-serif;border:1px solid var(--sand);background:#fff;color:var(--dark);border-radius:14px;padding:4px 8px;cursor:pointer}
-.lsw button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.lsw{position:relative;z-index:40;display:flex;justify-content:flex-end;align-items:center;max-width:960px;margin:0 auto;padding:10px 16px 0}
+.lsw .langsw{margin:0}
 section{padding:56px 20px;text-align:center}
 section.sand{background:var(--sand)}
 .in{max-width:900px;margin:0 auto}

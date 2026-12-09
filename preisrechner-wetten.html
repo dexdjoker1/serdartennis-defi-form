@@ -115,18 +115,11 @@
     </div>
   </div>
 </div>
-<script>
+<script src="lang-switch.js?v=1"></script><script>
 (function(){
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -154,25 +147,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -188,7 +165,8 @@ en:{lang_label:'Choose language',eyebrow:'Price calculator',title:'What does you
 tr:{lang_label:'Dil seçin',eyebrow:'Fiyat hesaplayıcı',title:'Antrenmanınız ne kadar tutar?',where:'Nerede oynamak istersiniz?',mem_q:'{club} üyesi misiniz?',mem:'Üyelik',yes:'Evet',no:'Hayır',wet_info:'Wetten’de fiyat herkes için aynıdır.',size_q:'Kaç kişisiniz?',s1:'Tek',s2:'İki',s3:'Üç',s4:'Dört',pp:'Kişi başı, antrenman başına',total:'Yaz sezonu toplamı',basis:'{n} antrenman haftası, haftada 1 antrenman',fee_none:'kort ücreti yok',fee_incl:'{fee} kort ücreti dahil, gruba bölünür'},
 ja:{lang_label:'言語を選択',eyebrow:'料金シミュレーター',title:'トレーニング料金はいくら？',where:'どこでプレーしますか？',mem_q:'{club}の会員ですか？',mem:'会員資格',yes:'はい',no:'いいえ',wet_info:'Wettenでは全員同じ料金です。',size_q:'何人で参加しますか？',s1:'1人',s2:'2人',s3:'3人',s4:'4人',pp:'1人・1回あたり',total:'夏シーズン合計',basis:'{n}週間、週1回のトレーニング',fee_none:'コート代なし',fee_incl:'コート代{fee}込み（グループで分担）'},
 zh:{lang_label:'选择语言',eyebrow:'价格计算器',title:'你的训练费用是多少？',where:'你想在哪里打球？',mem_q:'你是{club}的会员吗？',mem:'会员身份',yes:'是',no:'否',wet_info:'在Wetten，所有人价格相同。',size_q:'你们有几个人？',s1:'1人',s2:'2人',s3:'3人',s4:'4人',pp:'每人每次训练',total:'夏季赛季总计',basis:'{n}个训练周，每周训练1次',fee_none:'无场地费',fee_incl:'含{fee}场地费，由小组分摊'},
-uk:{lang_label:'Обрати мову',eyebrow:'Калькулятор вартості',title:'Скільки коштує ваше тренування?',where:'Де ви хочете грати?',mem_q:'Ви член клубу {club}?',mem:'Членство',yes:'Так',no:'Ні',wet_info:'У Wetten ціна однакова для всіх.',size_q:'Скільки вас?',s1:'Сам',s2:'2',s3:'3',s4:'4',pp:'За особу й тренування',total:'Літній сезон загалом',basis:'{n} тижнів тренувань, 1 тренування на тиждень',fee_none:'без плати за корт',fee_incl:'з платою за корт {fee}, розділеною на групу'}
+uk:{lang_label:'Обрати мову',eyebrow:'Калькулятор вартості',title:'Скільки коштує ваше тренування?',where:'Де ви хочете грати?',mem_q:'Ви член клубу {club}?',mem:'Членство',yes:'Так',no:'Ні',wet_info:'У Wetten ціна однакова для всіх.',size_q:'Скільки вас?',s1:'Сам',s2:'2',s3:'3',s4:'4',pp:'За особу й тренування',total:'Літній сезон загалом',basis:'{n} тижнів тренувань, 1 тренування на тиждень',fee_none:'без плати за корт',fee_incl:'з платою за корт {fee}, розділеною на групу'},
+ru:{"lang_label":"Выбрать язык","eyebrow":"Калькулятор цены","title":"Сколько стоит твоя тренировка?","where":"Где ты хочешь играть?","mem_q":"Ты член {club}?","mem":"Членство","yes":"Да","no":"Нет","wet_info":"В Wetten цена для всех одинаковая.","size_q":"Сколько вас человек?","s1":"Один","s2":"Вдвоём","s3":"Втроём","s4":"Вчетвером","pp":"На человека за тренировку","total":"Весь летний сезон","basis":"{n} недель тренировок, 1 тренировка в неделю","fee_none":"без платы за корт","fee_incl":"вкл. плату за корт {fee}, разделённую на группу"}
 };
 
   var URL = { htv:'https://akdagserdar47.wixsite.com/serdartennis/heerdter-tv',

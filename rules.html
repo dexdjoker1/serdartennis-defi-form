@@ -49,18 +49,11 @@ html,body{background:transparent;font-family:Avenir,Montserrat,Helvetica,sans-se
 <div class="item"><div class="num">14</div><div class="title" data-k="t14"></div><div class="body" data-k="b14"></div></div>
 <div class="item"><div class="num">15</div><div class="title" data-k="t15"></div><div class="body" data-k="b15"></div></div>
 </div>
-<script src="liga.js?v=1"></script><script>
+<script src="liga.js?v=3"></script><script src="lang-switch.js?v=1"></script><script>
 (function(){
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -88,25 +81,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -212,7 +189,8 @@ t11:'Результат',b11:'Переможець повідомляє резу
 t12:'Рейтинг',b12:'Таблиця на сайті оновлюється в реальному часі.',
 t13:'Однакові очки',b13:'Спершу враховується більша кількість перемог. Потім — результат особистих зустрічей. Досі нарівні або ви ще не грали між собою? Тоді ви граєте матч один проти одного.',
 t14:'Пізніше приєднання',b14:'Приєднуєтеся під час сезону? Тоді ви починаєте з останнього місця.',
-t15:'Хто може брати участь?',b15:'Від 18 років.'}
+t15:'Хто може брати участь?',b15:'Від 18 років.'},
+ru:{"lang_label":"Выбрать язык","t1":"Регистрация","b1":"Заполните регистрационную форму через нашу <a href=\"#liga-wahl\">систему регистрации Defi Liga</a> и дождитесь письма с подтверждением.","t2":"Вступительный взнос","b2":"{fee}.","t3":"Старт","b3":"Все начинают с 0 очков. Стартовый порядок определяется жеребьёвкой.","t4":"Вызов","b4":"Ты можешь вызывать игроков, которые стоят не более чем на 2 места выше тебя.","t5":"Ответ","b5":"Вызванный игрок отвечает в течение 2 дней.","t6":"Игра","b6":"Вы играете матч в течение 14 дней. День и время вы назначаете сами.","t7":"Формат","b7":"2 сета. При счёте 1:1 по сетам вы играете матч-тай-брейк.","t8":"Отказ","b8":"Ты можешь отказаться от вызова не более 2 раз в месяц. Каждый следующий отказ засчитывается как поражение без игры (0 очков).","t9":"Матчи","b9":"Не более 6 матчей в месяц.","t10":"Соперники","b10":"С одним и тем же соперником ты играешь не более 2 раз за сезон.","t11":"Результат","b11":"Победитель сообщает результат через онлайн-форму. Засчитываются только объявленные матчи: каждый матч нужно заранее объявить в группе WhatsApp. Если что-то не так, другой игрок может оспорить результат в течение 2 дней.","t12":"Рейтинг","b12":"Таблица на сайте обновляется в реальном времени.","t13":"Равенство очков","b13":"Сначала учитывается большее число побед. Затем – результат личных встреч. Всё ещё поровну или вы ещё не играли друг с другом? Тогда вы проводите матч между собой.","t14":"Позднее присоединение","b14":"Присоединяешься в середине сезона? Тогда ты начинаешь с последнего места.","t15":"Кто может участвовать?","b15":"С 18 лет."}
 };
 
 stLigaWAAll(I18N,['b11']);

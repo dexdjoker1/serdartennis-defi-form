@@ -104,18 +104,11 @@
     <div class="vl" id="vl"></div>
   </div>
 </div>
-<script>
+<script src="lang-switch.js?v=1"></script><script>
 (function(){
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -143,25 +136,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -189,7 +166,8 @@ zh:{lang_label:'选择语言',eyebrow:'HTV 赛季日历',title:'2027年夏季赛
  m_start:'训练开始',m_early_may:'5月初',m_liga:'Defi Liga开赛',m_resume:'恢复训练（暑假第5周）',m_play:'9月最后两周',m_final:'决赛',m_fest:'俱乐部节日 {fest}',m_end:'赛季结束'},
 uk:{lang_label:'Обрати мову',eyebrow:'HTV Календар сезону',title:'Літній сезон 2027',weeks_lbl:'тижнів тренувань',r_train:'Тренування',lg_train:'Тренування, 1 раз на тиждень',lg_play:'Плей-оф для топ-8',lg_final:'Фінал на клубному святі {fest}',
  wk:'{n} тижнів',pause_s:'Літня перерва',pause:'Перерва',range:'з {a} по {b}',cap_start:'<strong>{d}</strong> старт',cap_resume:'<strong>{d}</strong> продовження',cap_end:'<strong>{d}</strong> кінець',cap_liga:'Старт <strong>на початку травня</strong>',cap_play:'<strong>Плей-оф</strong>',cap_final:'<strong>Фінал</strong>',
- m_start:'Початок тренувань',m_early_may:'Початок травня',m_liga:'Старт Defi Liga',m_resume:'Далі (5-й тиждень канікул)',m_play:'Останні 2 тижні вересня',m_final:'Фінал',m_fest:'Клубне свято {fest}',m_end:'Кінець сезону'}
+ m_start:'Початок тренувань',m_early_may:'Початок травня',m_liga:'Старт Defi Liga',m_resume:'Далі (5-й тиждень канікул)',m_play:'Останні 2 тижні вересня',m_final:'Фінал',m_fest:'Клубне свято {fest}',m_end:'Кінець сезону'},
+ru:{"lang_label":"Выбрать язык","eyebrow":"Сезонный календарь HTV","title":"Летний сезон 2027","weeks_lbl":"недель тренировок","r_train":"Тренировки","lg_train":"Тренировки, 1 раз в неделю","lg_play":"Плей-офф топ-8","lg_final":"Финал на клубном празднике {fest}","wk":"{n} недель","pause_s":"Летний перерыв","pause":"Перерыв","range":"с {a} по {b}","cap_start":"<strong>{d}</strong> старт","cap_resume":"<strong>{d}</strong> продолжение","cap_end":"<strong>{d}</strong> конец","cap_liga":"Старт <strong>в начале мая</strong>","cap_play":"<strong>Плей-офф</strong>","cap_final":"<strong>Финал</strong>","m_start":"Старт тренировок","m_early_may":"Начало мая","m_liga":"Старт Defi Liga","m_resume":"Продолжение (5-я неделя каникул)","m_play":"Последние 2 недели сентября","m_final":"Финал","m_fest":"Клубный праздник {fest}","m_end":"Конец сезона"}
 };
 
   var Y = 2027, START = Date.UTC(Y,3,1), END = Date.UTC(Y,10,1);

@@ -79,18 +79,11 @@ html,body{font-family:Poppins,'Nunito Sans',Arial,sans-serif}
 }
 </style></head><body><div id="top"></div><div class="pb"><div class="rounds"><div class="rd rd1"><h4 id="hQF"></h4><div class="col"><div class="pair"><div class="mc"><div class="seeds"><span class="sd hi">1</span><span class="dm"></span><span class="sd">8</span></div><h3 data-r="1,8"></h3></div><div class="mc"><div class="seeds"><span class="sd hi">4</span><span class="dm"></span><span class="sd">5</span></div><h3 data-r="4,5"></h3></div></div><div class="pair"><div class="mc"><div class="seeds"><span class="sd hi">2</span><span class="dm"></span><span class="sd">7</span></div><h3 data-r="2,7"></h3></div><div class="mc"><div class="seeds"><span class="sd hi">3</span><span class="dm"></span><span class="sd">6</span></div><h3 data-r="3,6"></h3></div></div></div></div><div class="rd rd2"><h4 id="hSF"></h4><div class="col"><div class="mc"><span class="no">1</span><h3 data-w="1,2"></h3></div><div class="mc"><span class="no">2</span><h3 data-w="3,4"></h3></div></div></div></div><div class="down"><span></span></div><div class="fin"><div class="fhead"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3AE"/><stop offset=".55" stop-color="#D7B46A"/><stop offset="1" stop-color="#A9853D"/></linearGradient></defs>
 <path d="M18 8h28v12c0 9-6 16-14 16S18 29 18 20z" fill="url(#g)"/><path d="M18 12H9v4c0 7 5 12 11 12" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/><path d="M46 12h9v4c0 7-5 12-11 12" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M28 36h8v8h-8z" fill="url(#g)"/><path d="M21 44h22l2 6H19z" fill="url(#g)"/><rect x="16" y="50" width="32" height="6" rx="2" fill="url(#g)"/><path d="M32 14l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#fff" opacity=".85"/></svg><div class="fk" data-k="f"></div><div class="orn"><i></i><b></b><i></i></div></div><div class="fcols" id="fcols"></div><div class="prize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-2.5 2zM16 2h-3l-1 5 2.5 2z" fill="#C9A45C"/><circle cx="12" cy="15" r="6" fill="#E6CC8F"/><circle cx="12" cy="15" r="3.6" fill="none" stroke="#3F4A39" stroke-width="1.2"/></svg><span data-k="prize"></span></div></div></div><script src="liga.js?v=1"></script><script>
+<path d="M28 36h8v8h-8z" fill="url(#g)"/><path d="M21 44h22l2 6H19z" fill="url(#g)"/><rect x="16" y="50" width="32" height="6" rx="2" fill="url(#g)"/><path d="M32 14l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#fff" opacity=".85"/></svg><div class="fk" data-k="f"></div><div class="orn"><i></i><b></b><i></i></div></div><div class="fcols" id="fcols"></div><div class="prize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-2.5 2zM16 2h-3l-1 5 2.5 2z" fill="#C9A45C"/><circle cx="12" cy="15" r="6" fill="#E6CC8F"/><circle cx="12" cy="15" r="3.6" fill="none" stroke="#3F4A39" stroke-width="1.2"/></svg><span data-k="prize"></span></div></div></div><script src="liga.js?v=3"></script><script src="lang-switch.js?v=1"></script><script>
 (function(){
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -118,25 +111,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -146,7 +123,8 @@ function stFit(sel,ratio){
     while(e.scrollWidth>e.clientWidth+0.5 && fs>min){ fs-=0.25; e.style.fontSize=fs+'px'; }
   });
 }
-var I18N={"de": {"lang_label": "Sprache wählen", "title": "Defi Liga – Playoffs", "qf": "Viertelfinale", "sf": "Halbfinale", "f": "Finale", "rank": "Platz {a} vs Platz {b}", "w": "Sieger VF {a} vs Sieger VF {b}", "final": "Finale bei „{fest}“", "prize": "Pokal und Medaillen"}, "en": {"lang_label": "Choose language", "title": "Defi Liga – Playoffs", "qf": "Quarter-finals", "sf": "Semi-finals", "f": "Final", "rank": "Rank {a} vs Rank {b}", "w": "Winner QF {a} vs Winner QF {b}", "final": "Final at “{fest}”", "prize": "Trophy and medals"}, "tr": {"lang_label": "Dil seçin", "title": "Defi Liga – Play-off", "qf": "Çeyrek final", "sf": "Yarı final", "f": "Final", "rank": "{a}. sıra – {b}. sıra", "w": "ÇF {a} galibi – ÇF {b} galibi", "final": "Final “{fest}” etkinliğinde", "prize": "Kupa ve madalyalar"}, "ja": {"lang_label": "言語を選択", "title": "Defi Liga – プレーオフ", "qf": "準々決勝", "sf": "準決勝", "f": "決勝", "rank": "{a}位 vs {b}位", "w": "準々決勝{a}の勝者 vs 準々決勝{b}の勝者", "final": "「{fest}」で決勝", "prize": "トロフィーとメダル"}, "zh": {"lang_label": "选择语言", "title": "Defi Liga – 季后赛", "qf": "四分之一决赛", "sf": "半决赛", "f": "决赛", "rank": "第{a}名 vs 第{b}名", "w": "1/4决赛{a}胜者 vs 1/4决赛{b}胜者", "final": "决赛在“{fest}”举行", "prize": "奖杯和奖牌"}, "uk": {"lang_label": "Обрати мову", "title": "Defi Liga – плей-оф", "qf": "Чвертьфінал", "sf": "Півфінал", "f": "Фінал", "rank": "Місце {a} vs місце {b}", "w": "Переможець ЧФ {a} vs переможець ЧФ {b}", "final": "Фінал на «{fest}»", "prize": "Кубок і медалі"}};
+var I18N={"de": {"lang_label": "Sprache wählen", "title": "Defi Liga – Playoffs", "qf": "Viertelfinale", "sf": "Halbfinale", "f": "Finale", "rank": "Platz {a} vs Platz {b}", "w": "Sieger VF {a} vs Sieger VF {b}", "final": "Finale bei „{fest}“", "prize": "Pokal und Medaillen"}, "en": {"lang_label": "Choose language", "title": "Defi Liga – Playoffs", "qf": "Quarter-finals", "sf": "Semi-finals", "f": "Final", "rank": "Rank {a} vs Rank {b}", "w": "Winner QF {a} vs Winner QF {b}", "final": "Final at “{fest}”", "prize": "Trophy and medals"}, "tr": {"lang_label": "Dil seçin", "title": "Defi Liga – Play-off", "qf": "Çeyrek final", "sf": "Yarı final", "f": "Final", "rank": "{a}. sıra – {b}. sıra", "w": "ÇF {a} galibi – ÇF {b} galibi", "final": "Final “{fest}” etkinliğinde", "prize": "Kupa ve madalyalar"}, "ja": {"lang_label": "言語を選択", "title": "Defi Liga – プレーオフ", "qf": "準々決勝", "sf": "準決勝", "f": "決勝", "rank": "{a}位 vs {b}位", "w": "準々決勝{a}の勝者 vs 準々決勝{b}の勝者", "final": "「{fest}」で決勝", "prize": "トロフィーとメダル"}, "zh": {"lang_label": "选择语言", "title": "Defi Liga – 季后赛", "qf": "四分之一决赛", "sf": "半决赛", "f": "决赛", "rank": "第{a}名 vs 第{b}名", "w": "1/4决赛{a}胜者 vs 1/4决赛{b}胜者", "final": "决赛在“{fest}”举行", "prize": "奖杯和奖牌"}, "uk": {"lang_label": "Обрати мову", "title": "Defi Liga – плей-оф", "qf": "Чвертьфінал", "sf": "Півфінал", "f": "Фінал", "rank": "Місце {a} vs місце {b}", "w": "Переможець ЧФ {a} vs переможець ЧФ {b}", "final": "Фінал на «{fest}»", "prize": "Кубок і медалі"},
+"ru":{"lang_label":"Выбрать язык","title":"Defi Liga – плей-офф","qf":"Четвертьфинал","sf":"Полуфинал","f":"Финал","rank":"Место {a} против места {b}","w":"Победитель ЧФ {a} против победителя ЧФ {b}","final":"Финал на «{fest}»","prize":"Кубок и медали"}};
 function render(){
   document.title=T('title');
   var sep=(LANG==='ja')?'・':' · ', sep2=(LANG==='zh')?' · ':sep;

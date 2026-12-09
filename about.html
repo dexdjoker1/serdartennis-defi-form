@@ -84,17 +84,10 @@
   <button class="nx" id="nx" type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="x" id="x" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<script>
+<script src="lang-switch.js?v=1"></script><script>
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -122,25 +115,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -150,8 +127,10 @@ function stFit(sel,ratio){
     while(e.scrollWidth>e.clientWidth+0.5 && fs>min){ fs-=0.25; e.style.fontSize=fs+'px'; }
   });
 }
-var I18N={"de": {"lang_label": "Sprache wählen", "eyebrow": "Galerie", "title": "Eindrücke", "zoom": "Foto {n} vergrößern", "view": "Foto ansehen", "prev": "Vorheriges Foto", "next": "Nächstes Foto", "close": "Schließen"}, "en": {"lang_label": "Choose language", "eyebrow": "Gallery", "title": "Impressions", "zoom": "Enlarge photo {n}", "view": "View photo", "prev": "Previous photo", "next": "Next photo", "close": "Close"}, "tr": {"lang_label": "Dil seçin", "eyebrow": "Galeri", "title": "İzlenimler", "zoom": "{n}. fotoğrafı büyüt", "view": "Fotoğrafı görüntüle", "prev": "Önceki fotoğraf", "next": "Sonraki fotoğraf", "close": "Kapat"}, "ja": {"lang_label": "言語を選択", "eyebrow": "ギャラリー", "title": "トレーニングの様子", "zoom": "写真{n}を拡大", "view": "写真を表示", "prev": "前の写真", "next": "次の写真", "close": "閉じる"}, "zh": {"lang_label": "选择语言", "eyebrow": "相册", "title": "精彩瞬间", "zoom": "放大照片{n}", "view": "查看照片", "prev": "上一张", "next": "下一张", "close": "关闭"}, "uk": {"lang_label": "Обрати мову", "eyebrow": "Галерея", "title": "Враження", "zoom": "Збільшити фото {n}", "view": "Переглянути фото", "prev": "Попереднє фото", "next": "Наступне фото", "close": "Закрити"}};
-var ALT={"de": ["Training mit Serdar auf dem Hartplatz", "Serdar beim Aufschlag in der Halle", "Kind mit Tennisschläger auf dem Sandplatz", "Trainer und Kind klatschen sich am Netz ab", "Ballwurf-Übung mit Serdar", "Trainer hilft einem Kind am Netz", "Kleine Spielerin auf dem Sandplatz", "Trainer mit Tennisschläger auf dem Sandplatz", "Kind und Trainer beim Tennistraining auf dem Sandplatz", "Trainer mit Kindern an der Bank am Platzrand", "Selfie mit Serdar auf dem Sandplatz", "Tennistraining auf dem Hartplatz"], "en": ["Training with Serdar on the hard court", "Serdar serving indoors", "Child with a tennis racket on the clay court", "Coach and child high-fiving at the net", "Ball-throwing drill with Serdar", "Coach helping a child at the net", "Young player on the clay court", "Coach with a tennis racket on the clay court", "Child and coach during tennis training on the clay court", "Coach with children at the bench by the court", "Selfie with Serdar on the clay court", "Tennis training on the hard court"], "tr": ["Sert kortta Serdar ile antrenman", "Serdar salonda servis atarken", "Toprak kortta tenis raketli bir çocuk", "Antrenör ve çocuk filede çak yapıyor", "Serdar ile top atma alıştırması", "Antrenör filede bir çocuğa yardım ediyor", "Toprak kortta küçük bir oyuncu", "Toprak kortta raketiyle antrenör", "Toprak kortta tenis antrenmanında çocuk ve antrenör", "Kort kenarındaki bankta çocuklarla antrenör", "Toprak kortta Serdar ile selfie", "Sert kortta tenis antrenmanı"], "ja": ["ハードコートでSerdarとトレーニング", "屋内でサーブを打つSerdar", "クレーコートでラケットを持つ子ども", "ネット際でハイタッチするコーチと子ども", "Serdarとのボール投げ練習", "ネット際で子どもをサポートするコーチ", "クレーコートの小さな選手", "クレーコートでラケットを持つコーチ", "クレーコートでテニスの練習をする子どもとコーチ", "コート脇のベンチで子どもたちと一緒のコーチ", "クレーコートでSerdarと自撮り", "ハードコートでのテニス練習"], "zh": ["与Serdar在硬地场训练", "Serdar在室内发球", "红土场上拿着网球拍的孩子", "教练和孩子在网前击掌", "与Serdar一起做抛球练习", "教练在网前帮助孩子", "红土场上的小球员", "红土场上拿着网球拍的教练", "孩子和教练在红土场上进行网球训练", "教练和孩子们在场边长椅旁", "在红土场上与Serdar自拍", "硬地场上的网球训练"], "uk": ["Тренування із Serdar на харді", "Serdar подає в залі", "Дитина з тенісною ракеткою на ґрунтовому корті", "Тренер і дитина плескають долонями біля сітки", "Вправа з кидком м’яча із Serdar", "Тренер допомагає дитині біля сітки", "Юна тенісистка на ґрунтовому корті", "Тренер із ракеткою на ґрунтовому корті", "Дитина і тренер на тренуванні на ґрунтовому корті", "Тренер із дітьми біля лавки на краю корту", "Селфі із Serdar на ґрунтовому корті", "Тенісне тренування на харді"]};
+var I18N={"de": {"lang_label": "Sprache wählen", "eyebrow": "Galerie", "title": "Eindrücke", "zoom": "Foto {n} vergrößern", "view": "Foto ansehen", "prev": "Vorheriges Foto", "next": "Nächstes Foto", "close": "Schließen"}, "en": {"lang_label": "Choose language", "eyebrow": "Gallery", "title": "Impressions", "zoom": "Enlarge photo {n}", "view": "View photo", "prev": "Previous photo", "next": "Next photo", "close": "Close"}, "tr": {"lang_label": "Dil seçin", "eyebrow": "Galeri", "title": "İzlenimler", "zoom": "{n}. fotoğrafı büyüt", "view": "Fotoğrafı görüntüle", "prev": "Önceki fotoğraf", "next": "Sonraki fotoğraf", "close": "Kapat"}, "ja": {"lang_label": "言語を選択", "eyebrow": "ギャラリー", "title": "トレーニングの様子", "zoom": "写真{n}を拡大", "view": "写真を表示", "prev": "前の写真", "next": "次の写真", "close": "閉じる"}, "zh": {"lang_label": "选择语言", "eyebrow": "相册", "title": "精彩瞬间", "zoom": "放大照片{n}", "view": "查看照片", "prev": "上一张", "next": "下一张", "close": "关闭"}, "uk": {"lang_label": "Обрати мову", "eyebrow": "Галерея", "title": "Враження", "zoom": "Збільшити фото {n}", "view": "Переглянути фото", "prev": "Попереднє фото", "next": "Наступне фото", "close": "Закрити"},
+"ru":{"lang_label":"Выбрать язык","eyebrow":"Галерея","title":"Впечатления","zoom":"Увеличить фото {n}","view":"Посмотреть фото","prev":"Предыдущее фото","next":"Следующее фото","close":"Закрыть"}};
+var ALT={"de": ["Training mit Serdar auf dem Hartplatz", "Serdar beim Aufschlag in der Halle", "Kind mit Tennisschläger auf dem Sandplatz", "Trainer und Kind klatschen sich am Netz ab", "Ballwurf-Übung mit Serdar", "Trainer hilft einem Kind am Netz", "Kleine Spielerin auf dem Sandplatz", "Trainer mit Tennisschläger auf dem Sandplatz", "Kind und Trainer beim Tennistraining auf dem Sandplatz", "Trainer mit Kindern an der Bank am Platzrand", "Selfie mit Serdar auf dem Sandplatz", "Tennistraining auf dem Hartplatz"], "en": ["Training with Serdar on the hard court", "Serdar serving indoors", "Child with a tennis racket on the clay court", "Coach and child high-fiving at the net", "Ball-throwing drill with Serdar", "Coach helping a child at the net", "Young player on the clay court", "Coach with a tennis racket on the clay court", "Child and coach during tennis training on the clay court", "Coach with children at the bench by the court", "Selfie with Serdar on the clay court", "Tennis training on the hard court"], "tr": ["Sert kortta Serdar ile antrenman", "Serdar salonda servis atarken", "Toprak kortta tenis raketli bir çocuk", "Antrenör ve çocuk filede çak yapıyor", "Serdar ile top atma alıştırması", "Antrenör filede bir çocuğa yardım ediyor", "Toprak kortta küçük bir oyuncu", "Toprak kortta raketiyle antrenör", "Toprak kortta tenis antrenmanında çocuk ve antrenör", "Kort kenarındaki bankta çocuklarla antrenör", "Toprak kortta Serdar ile selfie", "Sert kortta tenis antrenmanı"], "ja": ["ハードコートでSerdarとトレーニング", "屋内でサーブを打つSerdar", "クレーコートでラケットを持つ子ども", "ネット際でハイタッチするコーチと子ども", "Serdarとのボール投げ練習", "ネット際で子どもをサポートするコーチ", "クレーコートの小さな選手", "クレーコートでラケットを持つコーチ", "クレーコートでテニスの練習をする子どもとコーチ", "コート脇のベンチで子どもたちと一緒のコーチ", "クレーコートでSerdarと自撮り", "ハードコートでのテニス練習"], "zh": ["与Serdar在硬地场训练", "Serdar在室内发球", "红土场上拿着网球拍的孩子", "教练和孩子在网前击掌", "与Serdar一起做抛球练习", "教练在网前帮助孩子", "红土场上的小球员", "红土场上拿着网球拍的教练", "孩子和教练在红土场上进行网球训练", "教练和孩子们在场边长椅旁", "在红土场上与Serdar自拍", "硬地场上的网球训练"], "uk": ["Тренування із Serdar на харді", "Serdar подає в залі", "Дитина з тенісною ракеткою на ґрунтовому корті", "Тренер і дитина плескають долонями біля сітки", "Вправа з кидком м’яча із Serdar", "Тренер допомагає дитині біля сітки", "Юна тенісистка на ґрунтовому корті", "Тренер із ракеткою на ґрунтовому корті", "Дитина і тренер на тренуванні на ґрунтовому корті", "Тренер із дітьми біля лавки на краю корту", "Селфі із Serdar на ґрунтовому корті", "Тенісне тренування на харді"],
+"ru":["Тренировка с Serdar на хардовом корте","Serdar подаёт в зале","Ребёнок с теннисной ракеткой на грунтовом корте","Тренер и ребёнок дают друг другу «пять» у сетки","Упражнение с бросками мяча вместе с Serdar","Тренер помогает ребёнку у сетки","Юная теннисистка на грунтовом корте","Тренер с ракеткой на грунтовом корте","Ребёнок и тренер на тренировке по теннису на грунтовом корте","Тренер с детьми у скамейки рядом с кортом","Селфи с Serdar на грунтовом корте","Тренировка по теннису на хардовом корте"]};
 function ALT_T(i){ return (ALT[LANG]||ALT.de)[i]||ALT.de[i]; }
 (function(){
   function render(){

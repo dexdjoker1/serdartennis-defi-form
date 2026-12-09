@@ -151,17 +151,10 @@ textarea{font-size:16px;min-height:44px}}
 <div class="hp" aria-hidden="true"><input type="text" id="e_hp" tabindex="-1" autocomplete="off"></div><div class="msg" id="e_msg" role="alert"></div>
 <button class="btn" type="submit" id="e_btn" data-i18n="btn_e">Ergebnis senden</button></form><div class="done hide" id="done"><div class="ok"></div><h4 id="doneH">Danke!</h4><p id="doneP"></p>
 <button class="btn light" type="button" id="again">Zurück</button></div></main></div></div> 
-<script src="liga.js?v=2"></script><script>
+<script src="liga.js?v=3"></script><script src="lang-switch.js?v=1"></script><script>
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -189,25 +182,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -277,10 +254,11 @@ uk:{lang_label:'Обрати мову',join:'Долучайтеся!',a1:'Для
  thanks:'Дякуємо!',sending:'Надсилання…',done_a_h:'Дякуємо за реєстрацію!',done_e_h:'Дякуємо, ваш результат отримано!',done_a_p:'Я зв’яжуся з вами електронною поштою.',done_e_p:'Я перевірю результат. Після цього він з’явиться в рейтингу.',back:'Назад',again:'Повідомити ще один результат',
  err_age:'Defi Liga — для гравців віком від 18 років.',err_fill:'Будь ласка, правильно заповніть усі поля.',err_mem:'Defi Liga — для членів Heerdter TV.',err_ds:'Будь ласка, підтвердьте політику конфіденційності.',err_fail:'На жаль, не вдалося. Спробуйте ще раз пізніше.',
  err_same:'Ініціатор і суперник мають бути різними гравцями.',err_pick:'Виберіть обох гравців і дату.',err_mtb:'Матч-тайбрейк грається лише за рахунку 1:1 за сетами.',err_sets:'Введіть результат по сетах.',err_win:'Виберіть переможця відповідно до результату.',err_em:'Правильно введіть свою ел. пошту.',err_wa:'Зараховуються лише матчі, оголошені в групі WhatsApp.',
- pt1:'{n} очко',ptn:'{n} очки',ptm:'{n} очок'}
+ pt1:'{n} очко',ptn:'{n} очки',ptm:'{n} очок'},
+ru:{"lang_label":"Выбрать язык","join":"Присоединяйся!","a1":"Для членов {club} от 18 лет.","a2":"Вступительный взнос: {fee}.","a3":"Лига проходит с мая по сентябрь 2027 года.","a4":"Я свяжусь с тобой по электронной почте.","report":"Сообщить результат","e1":"Победитель сообщает результат.","e2":"3 очка за победу, 1 очко за поражение.","e3":"Ты бросил(а) вызов и выиграл(а)? Тогда ты получаешь 4 очка.","pts_for":"Очки за этот матч","enter":"Введи результат.","tab_e_full":"Сообщить результат","tab_e":"Результат","tab_a":"Регистрация","fee_b":"Вступительный взнос: <b>{fee}</b>.","vn":"Имя","nn":"Фамилия","em":"E-mail","gj":"Год рождения","gj_ph":"напр. 1990","an":"Примечания (по желанию)","member":"Я член {club}.","privacy":"Политика конфиденциальности (на немецком)","ds":"Я прочитал(а) {privacy} и согласен(на).","btn_a":"Зарегистрироваться","points":"Очки:","fo_full":"Вызывающий (бросил вызов)","fo":"Вызывающий","ge":"Соперник","choose":"Пожалуйста, выбери","date":"Дата матча","noshow":"Соперник не пришёл","set1":"1-й сет","set2":"2-й сет","mtb_full":"Матч-тай-брейк","mtb":"Тай-брейк","hint":"Слева вызывающий, справа соперник.","hint2":" Матч-тай-брейк только при счёте 1:1 по сетам.","winner":"Победитель","your_em":"Твой e-mail","note":"Засчитываются только матчи, объявленные в группе WhatsApp. Все результаты проверяются перед зачётом.","wa":"Матч был заранее объявлен в группе WhatsApp.","btn_e":"Отправить результат","thanks":"Спасибо!","sending":"Отправка …","done_a_h":"Спасибо за регистрацию!","done_e_h":"Спасибо, твой результат получен!","done_a_p":"Я свяжусь с тобой по электронной почте.","done_e_p":"Я проверю результат. После этого он появится в рейтинге.","back":"Назад","again":"Сообщить ещё один результат","err_age":"Defi Liga – для игроков от 18 лет.","err_fill":"Пожалуйста, заполни все поля правильно.","err_mem":"Defi Liga – для членов Heerdter TV.","err_ds":"Пожалуйста, подтверди политику конфиденциальности.","err_fail":"К сожалению, не получилось. Пожалуйста, попробуй ещё раз позже.","err_same":"Вызывающий и соперник должны быть двумя разными игроками.","err_pick":"Пожалуйста, выбери обоих игроков и дату.","err_mtb":"Матч-тай-брейк играется только при счёте 1:1 по сетам.","err_sets":"Пожалуйста, введи результат по сетам.","err_win":"Пожалуйста, выбери победителя в соответствии с результатом.","err_em":"Пожалуйста, введи свой e-mail правильно.","err_wa":"Засчитываются только матчи, объявленные в группе WhatsApp.","pt1":"{n} очко","ptn":"{n} очка","ptm":"{n} очков"}
 };
 function ptsWord(n){
-  if(LANG==='uk'){ var a=n%10,b=n%100; return T(a===1&&b!==11?'pt1':(a>=2&&a<=4&&(b<12||b>14)?'ptn':'ptm'),{n:n}); }
+  if(LANG==='uk'||LANG==='ru'){ var a=n%10,b=n%100; return T(a===1&&b!==11?'pt1':(a>=2&&a<=4&&(b<12||b>14)?'ptn':'ptm'),{n:n}); }
   return T(n===1?'pt1':'ptn',{n:n});
 }
 
@@ -308,7 +286,8 @@ var ST_T0=Date.now();
 (function(){
   var X={de:{g_lbl:'Liga',err_g:'Bitte wählen Sie Damen oder Herren.'},en:{g_lbl:'League',err_g:'Please choose women or men.'},
     tr:{g_lbl:'Lig',err_g:'Lütfen kadınlar veya erkekler ligini seçin.'},ja:{g_lbl:'リーグ',err_g:'女子または男子を選んでください。'},
-    zh:{g_lbl:'联赛',err_g:'请选择女子或男子。'},uk:{g_lbl:'Ліга',err_g:'Будь ласка, оберіть: жінки або чоловіки.'}};
+    zh:{g_lbl:'联赛',err_g:'请选择女子或男子。'},uk:{g_lbl:'Ліга',err_g:'Будь ласка, оберіть: жінки або чоловіки.'},
+ru:{"g_lbl":"Лига","err_g":"Пожалуйста, выберите: женщины или мужчины."}};
   Object.keys(X).forEach(function(l){ if(!I18N[l]) return; Object.assign(I18N[l],X[l]); I18N[l].g_damen=stGName(l,'damen'); I18N[l].g_herren=stGName(l,'herren'); });
 })();
 var ST_AG=null, ST_PL=null;
