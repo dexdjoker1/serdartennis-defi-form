@@ -6,7 +6,7 @@ function detect(){ var q=(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]; if
   try{ var s=localStorage.getItem(KEY); if(LANGS.indexOf(s)>=0) return s; }catch(e){} return 'de'; }
 var LANG=detect();
 var I={
-de:{pv:'VORSCHAU – nicht live. Formulare senden hier nichts.',pick:'Wähle deine Liga',bh:'Heerdter TV · Düsseldorf · für Mitglieder',bw:'SV Union Wetten · Kevelaer · für alle',
+de:{p3b:'In jedem Verein gibt es eine eigene Damen-Liga und eine eigene Herren-Liga. Sie spielen nur in Ihrer Liga.',pb:'Damen und Herren spielen getrennte Playoffs: jeweils die besten 8 ihrer Liga.',g_lbl:'Liga',pv:'VORSCHAU – nicht live. Formulare senden hier nichts.',pick:'Wähle deine Liga',bh:'Heerdter TV · Düsseldorf · für Mitglieder',bw:'SV Union Wetten · Kevelaer · für alle',
  hero_p:'<b>Fordern Sie heraus - Spielen Sie - Knüpfen Sie neue Kontakte - Vergrößern Sie Ihr Tennisumfeld!</b>',
  e1:'01 · Die Idee',h1a:'Was ist die',h1b:'Defi Liga?',
  p11:'<b>Fordern Sie heraus - Spielen Sie - Knüpfen Sie neue Kontakte - Vergrößern Sie Ihr Tennisumfeld!</b>',
@@ -30,7 +30,7 @@ de:{pv:'VORSCHAU – nicht live. Formulare senden hier nichts.',pick:'Wähle dei
  eb:'Playoffs',hba:'Playoffs &',hbb:'Finale',
  sep_t:'Vorschau: getrennte Daten',sep_p:'Diese Seite lädt nur Daten mit <code>liga = {liga}</code>. Anmeldungen, Ergebnisse und Rangliste der anderen Liga erscheinen hier nie.',
  sep_w:'Die Rangliste zeigt Demo-Daten (Player A–L).',sep_h:'Die Rangliste zeigt Demo-Daten (Player A–L).',log:'In der Vorschau ausprobiert (nichts gesendet): {kind} → Liga „{liga}“',k_a:'Anmeldung',k_e:'Ergebnis'},
-en:{pv:'PREVIEW – not live. Forms do not send anything here.',pick:'Choose your league',bh:'Heerdter TV · Düsseldorf · for members',bw:'SV Union Wetten · Kevelaer · open to all',
+en:{p3b:'Each club has its own women’s league and its own men’s league. You only play in your league.',pb:'Women and men play separate playoffs: the best 8 of each league.',g_lbl:'League',pv:'PREVIEW – not live. Forms do not send anything here.',pick:'Choose your league',bh:'Heerdter TV · Düsseldorf · for members',bw:'SV Union Wetten · Kevelaer · open to all',
  hero_p:'<b>Challenge - Play - Connect with new people - Grow your tennis circle!</b>',
  e1:'01 · The idea',h1a:'What is the',h1b:'Defi Liga?',
  p11:'<b>Challenge - Play - Connect with new people - Grow your tennis circle!</b>',
@@ -54,7 +54,7 @@ en:{pv:'PREVIEW – not live. Forms do not send anything here.',pick:'Choose you
  eb:'Playoffs',hba:'Playoffs &',hbb:'final',
  sep_t:'Preview: separate data',sep_p:'This page only loads data with <code>liga = {liga}</code>. Sign-ups, results and ranking of the other league never appear here.',
  sep_w:'The ranking shows demo data (Player A–L).',sep_h:'The ranking shows demo data (Player A–L).',log:'Tried in the preview (nothing sent): {kind} → league “{liga}”',k_a:'Sign-up',k_e:'Result'},
-tr:{pv:'ÖNİZLEME – canlı değil. Formlar burada hiçbir şey göndermez.',pick:'Liginizi seçin',bh:'Heerdter TV · Düsseldorf · üyeler için',bw:'SV Union Wetten · Kevelaer · herkese açık',
+tr:{p3b:'Her kulüpte ayrı bir kadınlar ligi ve ayrı bir erkekler ligi vardır. Yalnızca kendi liginizde oynarsınız.',pb:'Kadınlar ve erkekler ayrı play-off oynar: her ligin en iyi 8 oyuncusu.',g_lbl:'Lig',pv:'ÖNİZLEME – canlı değil. Formlar burada hiçbir şey göndermez.',pick:'Liginizi seçin',bh:'Heerdter TV · Düsseldorf · üyeler için',bw:'SV Union Wetten · Kevelaer · herkese açık',
  hero_p:'<b>Meydan okuyun - Maç yapın - Yeni insanlarla bağlantı kurun - Tenis çevrenizi büyütün!</b>',
  e1:'01 · Fikir',h1a:'Defi Liga',h1b:'nedir?',
  p11:'<b>Meydan okuyun - Maç yapın - Yeni insanlarla bağlantı kurun - Tenis çevrenizi büyütün!</b>',
@@ -78,7 +78,7 @@ tr:{pv:'ÖNİZLEME – canlı değil. Formlar burada hiçbir şey göndermez.',p
  eb:'Play-off',hba:'Play-off ve',hbb:'Final',
  sep_t:'Önizleme: ayrı veriler',sep_p:'Bu sayfa yalnızca <code>liga = {liga}</code> olan verileri yükler. Diğer ligin kayıtları, sonuçları ve sıralaması burada asla görünmez.',
  sep_w:'Sıralama demo verileri gösterir (Player A–L).',sep_h:'Sıralama demo verileri gösterir (Player A–L).',log:'Önizlemede denendi (hiçbir şey gönderilmedi): {kind} → “{liga}” ligi',k_a:'Kayıt',k_e:'Sonuç'},
-ja:{pv:'プレビュー – 公開されていません。ここではフォームは何も送信しません。',pick:'リーグを選んでください',bh:'Heerdter TV · デュッセルドルフ · 会員向け',bw:'SV Union Wetten · ケーヴェラー · どなたでも',
+ja:{p3b:'各クラブに女子リーグと男子リーグがそれぞれあります。ご自身のリーグでのみプレーします。',pb:'女子と男子はそれぞれ別のプレーオフを行います（各リーグの上位8名）。',g_lbl:'リーグ',pv:'プレビュー – 公開されていません。ここではフォームは何も送信しません。',pick:'リーグを選んでください',bh:'Heerdter TV · デュッセルドルフ · 会員向け',bw:'SV Union Wetten · ケーヴェラー · どなたでも',
  hero_p:'<b>挑戦してください - 試合をしてください - 新しい人とつながってください - テニスの輪を広げてください！</b>',
  e1:'01 · コンセプト',h1a:'Defi Ligaとは',h1b:'？',
  p11:'<b>挑戦してください - 試合をしてください - 新しい人とつながってください - テニスの輪を広げてください！</b>',
@@ -102,7 +102,7 @@ ja:{pv:'プレビュー – 公開されていません。ここではフォー�
  eb:'プレーオフ',hba:'プレーオフと',hbb:'決勝',
  sep_t:'プレビュー：データは別々',sep_p:'このページは <code>liga = {liga}</code> のデータだけを読み込みます。もう一方のリーグの登録・結果・ランキングがここに表示されることはありません。',
  sep_w:'ランキングにはデモデータ（Player A–L）が表示されています。',sep_h:'ランキングにはデモデータ（Player A–L）が表示されています。',log:'プレビューで試しました（送信なし）：{kind} → 「{liga}」リーグ',k_a:'参加登録',k_e:'結果'},
-zh:{pv:'预览 – 尚未上线。此处的表格不会发送任何内容。',pick:'选择你的联赛',bh:'Heerdter TV · 杜塞尔多夫 · 仅限会员',bw:'SV Union Wetten · 凯沃拉尔 · 对所有人开放',
+zh:{p3b:'每个俱乐部都有各自的女子联赛和男子联赛。您只在自己的联赛中比赛。',pb:'女子和男子分别进行季后赛：各联赛前8名。',g_lbl:'联赛',pv:'预览 – 尚未上线。此处的表格不会发送任何内容。',pick:'选择你的联赛',bh:'Heerdter TV · 杜塞尔多夫 · 仅限会员',bw:'SV Union Wetten · 凯沃拉尔 · 对所有人开放',
  hero_p:'<b>发起挑战 - 参加比赛 - 结识新朋友 - 扩大您的网球圈子！</b>',
  e1:'01 · 理念',h1a:'什么是',h1b:'Defi Liga？',
  p11:'<b>发起挑战 - 参加比赛 - 结识新朋友 - 扩大您的网球圈子！</b>',
@@ -126,7 +126,7 @@ zh:{pv:'预览 – 尚未上线。此处的表格不会发送任何内容。',pi
  eb:'季后赛',hba:'季后赛与',hbb:'决赛',
  sep_t:'预览：数据分开',sep_p:'本页面只加载 <code>liga = {liga}</code> 的数据。另一个联赛的报名、结果和排名永远不会出现在这里。',
  sep_w:'排名显示的是演示数据（Player A–L）。',sep_h:'排名显示的是演示数据（Player A–L）。',log:'在预览中试用（未发送）：{kind} → “{liga}”联赛',k_a:'报名',k_e:'结果'},
-uk:{pv:'ПОПЕРЕДНІЙ ПЕРЕГЛЯД – не опубліковано. Форми тут нічого не надсилають.',pick:'Оберіть свою лігу',bh:'Heerdter TV · Дюссельдорф · для членів клубу',bw:'SV Union Wetten · Кефелар · для всіх',
+uk:{p3b:'У кожному клубі є окрема жіноча ліга та окрема чоловіча ліга. Ви граєте лише у своїй лізі.',pb:'Жінки та чоловіки грають окремі плей-оф: найкращі 8 кожної ліги.',g_lbl:'Ліга',pv:'ПОПЕРЕДНІЙ ПЕРЕГЛЯД – не опубліковано. Форми тут нічого не надсилають.',pick:'Оберіть свою лігу',bh:'Heerdter TV · Дюссельдорф · для членів клубу',bw:'SV Union Wetten · Кефелар · для всіх',
  hero_p:'<b>Кидайте виклик - Грайте матчі - Знайомтеся з новими людьми - Розширюйте своє тенісне коло!</b>',
  e1:'01 · Ідея',h1a:'Що таке',h1b:'Defi Liga?',
  p11:'<b>Кидайте виклик - Грайте матчі - Знайомтеся з новими людьми - Розширюйте своє тенісне коло!</b>',
@@ -162,6 +162,7 @@ function render(){
   document.querySelectorAll('[data-club]').forEach(function(e){ e.style.display=e.getAttribute('data-club')===LIGA?'':'none'; });
   document.querySelectorAll('.lsw button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-l')===LANG); });
   document.querySelectorAll('[data-go]').forEach(function(a){ a.href=URLS[a.getAttribute('data-go')]; a.target='_top'; });
+  document.querySelectorAll('.gsw button').forEach(function(b){ var g=b.getAttribute('data-g'); b.textContent=stGName(LANG,g); b.classList.toggle('on',g===ST_G); b.setAttribute('aria-selected',String(g===ST_G)); });
   post({type:'st-height',height:Math.ceil(document.documentElement.scrollHeight)});
 }
 function post(m){ try{ window.parent.postMessage(m,'*'); }catch(e){} }
@@ -208,6 +209,12 @@ window.addEventListener('message',function(ev){
     if(to&&to.contentWindow) to.contentWindow.postMessage(d,'*');
   }
 });
+/* Damen/Herren-Umschalter (nur Vereinsseite): Rangliste und Ergebnis-Formular zeigen nur diese Liga. */
+function setG(g,from){ if(!ST_G_OK(g)) return; var ch=g!==ST_G; stSetG(g); render();
+  if(ch||from==='click') [ROLE.rang,ROLE.form].forEach(function(f){ if(f&&f.contentWindow) try{ f.contentWindow.postMessage({type:'defiGender',g:g},'*'); }catch(e){} }); }
+document.addEventListener('click',function(e){ var b=e.target.closest('.gsw button[data-g]'); if(b) setG(b.getAttribute('data-g'),'click'); });
+window.addEventListener('storage',function(e){ if(e.key===ST_G_KEY&&ST_G_OK(e.newValue)&&e.newValue!==ST_G){ ST_G=e.newValue; render(); } });
+if(ST_G_SET) stSetG(ST_G);
 window.addEventListener('resize',function(){ frames.forEach(fit); });
 render();
 })();

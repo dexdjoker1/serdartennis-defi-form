@@ -124,7 +124,7 @@ textarea{font-size:16px;min-height:44px}}
 <div class="rl" data-i18n="pts_for">Punkte für dieses Match</div><div class="pv">Trag das Ergebnis ein.</div></div></div></aside><main class="main"><div class="tabs" role="tablist">
 <button type="button" role="tab" data-tab="e" class="on" aria-selected="true"><span class="d" data-i18n="tab_e_full">Ergebnis melden</span><span class="mo" data-i18n="tab_e">Ergebnis</span></button>
 <button type="button" role="tab" data-tab="a" aria-selected="false" data-i18n="tab_a">Anmelden</button></div><form id="formA" novalidate autocomplete="on">
-<div class="mnote" id="mnoteA">Für Mitglieder vom Heerdter TV ab 18 Jahren. Startgeld: <b>50 €</b>. Ich melde mich per E-Mail bei dir.</div><div class="grid2"><div class="f"><label for="a_vn" data-i18n="vn">Vorname</label><input type="text" id="a_vn" name="vorname" autocomplete="given-name" maxlength="60"></div><div class="f"><label for="a_nn" data-i18n="nn">Nachname</label>
+<div class="mnote" id="mnoteA">Für Mitglieder vom Heerdter TV ab 18 Jahren. Startgeld: <b>50 €</b>. Ich melde mich per E-Mail bei dir.</div><div class="f" id="a_gw"><span class="lab" data-i18n="g_lbl">Liga</span><div class="seg" id="a_g" role="radiogroup"><button type="button" data-g="damen" data-i18n="g_damen" aria-pressed="false">Damen</button><button type="button" data-g="herren" data-i18n="g_herren" aria-pressed="false">Herren</button></div></div><div class="grid2 mt"><div class="f"><label for="a_vn" data-i18n="vn">Vorname</label><input type="text" id="a_vn" name="vorname" autocomplete="given-name" maxlength="60"></div><div class="f"><label for="a_nn" data-i18n="nn">Nachname</label>
 <input type="text" id="a_nn" name="nachname" autocomplete="family-name" maxlength="60"></div></div><div class="grid2 eg mt"><div class="f"><label for="a_em" data-i18n="em">E-Mail</label>
 <input type="email" id="a_em" name="email" autocomplete="email" maxlength="120"></div><div class="f"><label for="a_gj" data-i18n="gj">Geburtsjahr</label>
 <input type="number" id="a_gj" name="geburtsjahr" inputmode="numeric" placeholder="z. B. 1990" data-i18n-ph="gj_ph" min="1920" max="2010"></div></div><div class="f mt grow">
@@ -133,7 +133,7 @@ textarea{font-size:16px;min-height:44px}}
 <a href="https://akdagserdar47.wixsite.com/serdartennis/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
 <div class="hp" aria-hidden="true"><input type="text" id="a_hp" tabindex="-1" autocomplete="off"></div><div class="msg" id="a_msg" role="alert"></div>
 <button class="btn" type="submit" id="a_btn" data-i18n="btn_a">Jetzt anmelden</button></form><form id="formE" class="hide" novalidate autocomplete="on"><div class="mnote" id="ptsMob"><b data-i18n="points">Punkte:</b>
-<span class="pv">Trag das Ergebnis ein.</span></div><div class="grid2 one"><div class="f"><label for="e_fo"><span class="d" data-i18n="fo_full">Forderer (hat gefordert)</span><span class="mo" data-i18n="fo">Forderer</span></label><select id="e_fo">
+<span class="pv">Trag das Ergebnis ein.</span></div><div class="f" id="e_gw"><span class="lab" data-i18n="g_lbl">Liga</span><div class="seg" id="e_g" role="radiogroup"><button type="button" data-g="damen" data-i18n="g_damen" aria-pressed="false">Damen</button><button type="button" data-g="herren" data-i18n="g_herren" aria-pressed="false">Herren</button></div></div><div class="grid2 one mt"><div class="f"><label for="e_fo"><span class="d" data-i18n="fo_full">Forderer (hat gefordert)</span><span class="mo" data-i18n="fo">Forderer</span></label><select id="e_fo">
 <option value="" data-i18n="choose">Bitte wählen</option></select></div><div class="f"><label for="e_ge" data-i18n="ge">Gegner</label><select id="e_ge"><option value="" data-i18n="choose">Bitte wählen</option></select></div></div>
 <div class="grid2 mt"><div class="f"><label for="e_da" data-i18n="date">Datum vom Match</label><input type="date" id="e_da" min="2026-01-01"></div><div class="f"><span class="lab">&nbsp;</span>
 <label class="chk" style="height:auto;margin:auto 0;white-space:normal;overflow:visible"><input type="checkbox" id="e_ng"><span data-i18n="noshow">Gegner ist nicht gekommen</span></label></div></div>
@@ -151,7 +151,7 @@ textarea{font-size:16px;min-height:44px}}
 <div class="hp" aria-hidden="true"><input type="text" id="e_hp" tabindex="-1" autocomplete="off"></div><div class="msg" id="e_msg" role="alert"></div>
 <button class="btn" type="submit" id="e_btn" data-i18n="btn_e">Ergebnis senden</button></form><div class="done hide" id="done"><div class="ok"></div><h4 id="doneH">Danke!</h4><p id="doneP"></p>
 <button class="btn light" type="button" id="again">Zurück</button></div></main></div></div> 
-<script src="liga.js?v=1"></script><script>
+<script src="liga.js?v=2"></script><script>
 /* ST i18n core (shared pattern with anmelden.html) */
 var ST_LANGS=['de','en','tr','ja','zh','uk'];
 var LANG_META={
@@ -304,6 +304,15 @@ function stI18n(){
 }
 var stDoneKind='';
 var ST_T0=Date.now();
+/* Damen/Herren (Dez 2026): 4 getrennte Ligen. Anmeldung: Pflichtauswahl ohne Vorauswahl. Ergebnis: Liga = ST_G (synchron mit dem Umschalter der Vereinsseite). */
+(function(){
+  var X={de:{g_lbl:'Liga',err_g:'Bitte wählen Sie Damen oder Herren.'},en:{g_lbl:'League',err_g:'Please choose women or men.'},
+    tr:{g_lbl:'Lig',err_g:'Lütfen kadınlar veya erkekler ligini seçin.'},ja:{g_lbl:'リーグ',err_g:'女子または男子を選んでください。'},
+    zh:{g_lbl:'联赛',err_g:'请选择女子或男子。'},uk:{g_lbl:'Ліга',err_g:'Будь ласка, оберіть: жінки або чоловіки.'}};
+  Object.keys(X).forEach(function(l){ if(!I18N[l]) return; Object.assign(I18N[l],X[l]); I18N[l].g_damen=stGName(l,'damen'); I18N[l].g_herren=stGName(l,'herren'); });
+})();
+var ST_AG=null, ST_PL=null;
+function stFormG(kind){ return kind==='anmeldung'?ST_AG:ST_G; }
 !function(){var e=function(e){return document.getElementById(e)},t="e",n="",a=null,r=null,i=2027;function s(e){try{window.parent.postMessage(e,"*")}catch(e){}}function o(t){
 return(e(t).value||"").trim()}function u(e){var t=o(e);return""===t?null:Number(t)}function l(e){return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}function c(){
 var e=new Date,t=function(e){return(e<10?"0":"")+e};return e.getFullYear()+"-"+t(e.getMonth()+1)+"-"+t(e.getDate())}function d(t,n){return e(t).classList.toggle("bad",!!n),!n}
@@ -323,7 +332,7 @@ var t=e.getAttribute("data-v")===n;e.classList.toggle("on",t),e.setAttribute("ar
 t||(n=null!==a&&a>2009&&a<=i?T("err_age"):T("err_fill")),t&&ST_LIGA!=="wetten"&&!e("a_mg").checked&&(d("a_mg",!0),t=!1,
 n=T("err_mem")),t&&!e("a_ds").checked&&(d("a_ds",!0),t=!1,n=T("err_ds")),e("a_msg").textContent=n,t}
 function k(e,t,n,i){var o="r"+Date.now()+Math.floor(1e3*Math.random());a={rid:o,kind:e,btn:n,msgEl:i,label:n.textContent},n.disabled=!0,n.textContent=T("sending"),
-i.textContent="",(t.hp=(document.getElementById("anmeldung"===e?"a_hp":"e_hp")||{}).value||"",t.ms=Date.now()-ST_T0,t.liga=ST_LIGA,s({type:"defiSubmit",kind:e,rid:o,data:t})),clearTimeout(r),r=setTimeout(function(){E({rid:o,ok:!1})},15e3)}function E(t){if(a&&t.rid===a.rid){clearTimeout(r)
+i.textContent="",(t.hp=(document.getElementById("anmeldung"===e?"a_hp":"e_hp")||{}).value||"",t.ms=Date.now()-ST_T0,t.liga=ST_LIGA,t.geschlecht=stFormG(e),s({type:"defiSubmit",kind:e,rid:o,data:t})),clearTimeout(r),r=setTimeout(function(){E({rid:o,ok:!1})},15e3)}function E(t){if(a&&t.rid===a.rid){clearTimeout(r)
 ;var i=a;a=null,i.btn.disabled=!1,i.btn.textContent=i.label,t.ok?(e("anmeldung"===i.kind?"formA":"formE").reset(),n="",y(),p(),e("formA").classList.add("hide"),
 e("formE").classList.add("hide"),stDoneKind=i.kind,e("doneH").textContent=T("anmeldung"===i.kind?"done_a_h":"done_e_h"),
 e("doneP").textContent=T("anmeldung"===i.kind?"done_a_p":"done_e_p"),
@@ -356,4 +365,28 @@ return String(e||"").trim().slice(0,80)}).filter(function(e){var t=e.toLowerCase
 ;e(t).innerHTML='<option value="" data-i18n="choose">'+v(T("choose"))+'</option>'+L.map(function(e){return'<option translate="no" value="'+v(e)+'">'+v(e)+"</option>"}).join(""),L.indexOf(n)>=0&&(e(t).value=n)}),y(),
 p()):"defiTab"!==r.type||"a"!==r.tab&&"e"!==r.tab||f(r.tab))}),e("e_da").max=c(),stI18n(),p(),stFit(".seg button"),stFit(".hint"),ST_ON_LANG=function(){stI18n(),p(),stFit(".seg button"),stFit(".hint")},mountLangSwitcher(e("app")),stPostHeight(),window.addEventListener("resize",stPostHeight),s({type:"defiFormReady"})}();
 </script>
- <script>if(ST_LIGA==="wetten"){var m=document.getElementById("a_mg");if(m)m.closest("label").style.display="none";}</script></body></html> 
+ <script>
+/* Damen/Herren: Auswahl, Pflichtprüfung, Spielerliste nur der gewählten Liga */
+(function(){
+  var $=function(i){ return document.getElementById(i); };
+  function mark(id,g){ $(id).querySelectorAll('button').forEach(function(b){ var on=b.getAttribute('data-g')===g; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); $(id).classList.remove('bad'); }
+  function fillE(){ if(!ST_PL) return; window.postMessage({type:'defiPlayers',players:ST_PL[ST_G]||[],__g:1},'*'); }
+  function useG(g,save){ if(!ST_G_OK(g)) return; var ch=g!==ST_G; if(save) stSetG(g); else window.ST_G=g; mark('e_g',g);
+    if(ch){ ['e_fo','e_ge'].forEach(function(id){ $(id).value=''; }); fillE(); } }
+  mark('e_g',ST_G);
+  $('e_g').addEventListener('click',function(e){ var b=e.target.closest('button[data-g]'); if(b) useG(b.getAttribute('data-g'),true); });
+  $('a_g').addEventListener('click',function(e){ var b=e.target.closest('button[data-g]'); if(!b) return; ST_AG=b.getAttribute('data-g'); mark('a_g',ST_AG); if($('a_msg').textContent===T('err_g')) $('a_msg').textContent=''; });
+  $('formA').addEventListener('reset',function(){ ST_AG=null; mark('a_g',null); });
+  document.addEventListener('submit',function(e){
+    if(e.target.id!=='formA'||ST_AG) return;
+    e.preventDefault(); e.stopImmediatePropagation(); $('a_g').classList.add('bad'); $('a_msg').textContent=T('err_g');
+  },true);
+  window.addEventListener('message',function(ev){ var d=ev.data; if(!d||typeof d!=='object') return;
+    if(d.type==='defiGender') useG(d.g,false);
+    else if(d.type==='defiPlayers'&&!d.__g&&d.byG&&typeof d.byG==='object'){ /* neuer Seitencode: {byG:{damen:[...],herren:[...]}} */
+      ST_PL={damen:Array.isArray(d.byG.damen)?d.byG.damen:[],herren:Array.isArray(d.byG.herren)?d.byG.herren:[]}; fillE(); }
+  });
+  window.addEventListener('storage',function(e){ if(e.key===ST_G_KEY) useG(e.newValue,false); });
+})();
+</script>
+<script>if(ST_LIGA==="wetten"){var m=document.getElementById("a_mg");if(m)m.closest("label").style.display="none";}</script></body></html> 
