@@ -99,18 +99,11 @@
 <body>
 <div id="lsw"></div>
 <div class="wrap" id="app"></div>
-<script src="liga.js?v=2"></script><script>
+<script src="liga.js?v=3"></script><script src="lang-switch.js?v=1"></script><script>
 (function(){
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -138,25 +131,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -184,7 +161,8 @@ zh:{lang_label:'选择语言',empty:'赛季尚未开始。首批比赛结束后�
  rd:'第{n}轮·{name}',Test:'测试',Viertelfinale:'四分之一决赛',Halbfinale:'半决赛',Finale:'决赛'},
 uk:{lang_label:'Обрати мову',empty:'Сезон ще не почався. Рейтинг з’явиться після перших матчів.',none:'У цьому раунді матчів немає.',vs:'vs',winner:'Переможець: {name}',
  h_rank:'Місце',h_rank_s:'№',h_name:'Ім’я',h_played:'Матчі',h_wins:'Перемоги',h_wins_s:'Перем.',h_losses:'Поразки',h_pts:'Очки',all:'Усі раунди',matches:'Матчі',walkover:'без гри',
- rd:'{n}. {name}',Test:'Тест',Viertelfinale:'Чвертьфінал',Halbfinale:'Півфінал',Finale:'Фінал'}
+ rd:'{n}. {name}',Test:'Тест',Viertelfinale:'Чвертьфінал',Halbfinale:'Півфінал',Finale:'Фінал'},
+ru:{"lang_label":"Выбрать язык","empty":"Сезон ещё не начался. Рейтинг появится после первых матчей.","none":"В этом туре нет матчей.","vs":"vs","winner":"Победитель: {name}","h_rank":"Место","h_rank_s":"№","h_name":"Имя","h_played":"Игры","h_wins":"Победы","h_wins_s":"Поб.","h_losses":"Пораж.","h_pts":"Очки","all":"Все туры","matches":"Матчи","walkover":"без игры","rd":"{n}. {name}","Test":"Тест","Viertelfinale":"Четвертьфинал","Halbfinale":"Полуфинал","Finale":"Финал"}
 };
 
   function rname(r){

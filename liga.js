@@ -18,7 +18,8 @@
   window.stGOf=function(v){ return v==='damen'?'damen':'herren'; };
   window.stSetG=function(g){ if(!ST_G_OK(g)) return; window.ST_G=g; try{ localStorage.setItem(GK,g); }catch(e){} };
   window.ST_G_LX={de:{damen:'Damen',herren:'Herren'},en:{damen:'Women',herren:'Men'},tr:{damen:'Kadınlar',herren:'Erkekler'},
-    ja:{damen:'女子',herren:'男子'},zh:{damen:'女子',herren:'男子'},uk:{damen:'Жінки',herren:'Чоловіки'}};
+    ja:{damen:'女子',herren:'男子'},zh:{damen:'女子',herren:'男子'},uk:{damen:'Жінки',herren:'Чоловіки'},
+ru:{"damen":"Женщины","herren":"Мужчины"}};
   window.stGName=function(lang,g){ var p=ST_G_LX[lang]||ST_G_LX.de; return p[stGOf(g)]; };
   window.ST_LIGA_NAME={heerdt:'Defi Liga Heerdt',wetten:'Defi Liga Wetten'};
   window.ST_WET_FINAL=[2027,9,25]; /* vorläufig */
@@ -53,7 +54,8 @@ uk:{at_h:'на «{fest}»',prov:'попередньо, може змінитис
  b1_wet:'Усі віком від 18 років. Вам не потрібно бути членом {club}.',
  b1_all:'Heerdt: усі члени Heerdter TV віком від 18 років. Wetten: усі віком від 18 років, без членства.',
  fin_wet:'Фінал {date} (попередньо, може змінитися)',
- fin_all:'Фінал – Heerdt: на «Hot in Heerdt» · Wetten: {date} (попередньо)'}
+ fin_all:'Фінал – Heerdt: на «Hot in Heerdt» · Wetten: {date} (попередньо)'},
+ru:{"at_h":"на «{fest}»","prov":"предварительно, может ещё измениться","a1_wet":"Для всех от 18 лет – членство не требуется.","b1_wet":"Все от 18 лет. Тебе не нужно быть членом {club}.","b1_all":"Heerdt: все члены Heerdter TV от 18 лет. Wetten: все от 18 лет, в том числе без членства.","fin_wet":"Финал: {date} (предварительно, может ещё измениться)","fin_all":"Финал – Heerdt: на «Hot in Heerdt» · Wetten: {date} (предварительно)"}
   };
   window.stLX=function(lang,key,vars){ var p=ST_LX[lang]||ST_LX.de, s=p[key]; if(s==null) s=ST_LX.de[key];
     if(vars) s=s.replace(/\{(\w+)\}/g,function(_,k){ return vars[k]==null?'':vars[k]; }); return s; };
@@ -65,7 +67,8 @@ uk:{at_h:'на «{fest}»',prov:'попередньо, може змінитис
     tr:[/WhatsApp grubunda/g,function(n){return n+' WhatsApp grubunda';},'liginizin WhatsApp grubunda'],
     ja:[/WhatsAppグループ/g,function(n){return n+'のWhatsAppグループ';},'自分のリーグのWhatsAppグループ'],
     zh:[/WhatsApp群/g,function(n){return n+'的WhatsApp群';},'你所在联赛的WhatsApp群'],
-    uk:[/групі WhatsApp/g,function(n){return 'групі WhatsApp '+n;},'групі WhatsApp вашої ліги']
+    uk:[/групі WhatsApp/g,function(n){return 'групі WhatsApp '+n;},'групі WhatsApp вашої ліги'],
+    ru:[/группе WhatsApp/g,function(n){return 'группе WhatsApp '+n;},'группе WhatsApp твоей лиги']
   };
   window.stLigaWA=function(lang,s){ if(!ST_LIGA_SET||s==null) return s; var w=WA[lang]; if(!w) return s;
     return String(s).replace(w[0], ST_LIGA==='alle'?w[2]:w[1](ST_LIGA_NAME[ST_LIGA])); };

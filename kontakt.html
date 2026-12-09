@@ -113,17 +113,10 @@
     </div>
   </div>
 </div>
-<script>
+<script src="lang-switch.js?v=1"></script><script>
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -151,25 +144,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -179,7 +156,8 @@ function stFit(sel,ratio){
     while(e.scrollWidth>e.clientWidth+0.5 && fs>min){ fs-=0.25; e.style.fontSize=fs+'px'; }
   });
 }
-var I18N={"de": {"lang_label": "Sprache wählen", "eyebrow": "Anfahrt", "title": "Hier findest du mich", "show": "Karte anzeigen", "note": "Beim Laden der Karte werden Daten an OpenStreetMap übertragen.", "big": "Größere Karte öffnen", "map": "Karte"}, "en": {"lang_label": "Choose language", "eyebrow": "Directions", "title": "Where to find me", "show": "Show map", "note": "Loading the map transfers data to OpenStreetMap.", "big": "Open larger map", "map": "Map"}, "tr": {"lang_label": "Dil seçin", "eyebrow": "Ulaşım", "title": "Beni burada bulabilirsiniz", "show": "Haritayı göster", "note": "Harita yüklenirken OpenStreetMap’e veri aktarılır.", "big": "Büyük haritayı açın", "map": "Harita"}, "ja": {"lang_label": "言語を選択", "eyebrow": "アクセス", "title": "ここで会えます", "show": "地図を表示", "note": "地図を読み込むと、データがOpenStreetMapに送信されます。", "big": "大きな地図を開く", "map": "地図"}, "zh": {"lang_label": "选择语言", "eyebrow": "交通路线", "title": "在这里找到我", "show": "显示地图", "note": "加载地图时，数据将传输至OpenStreetMap。", "big": "打开大地图", "map": "地图"}, "uk": {"lang_label": "Обрати мову", "eyebrow": "Як дістатися", "title": "Де мене знайти", "show": "Показати карту", "note": "Під час завантаження карти дані передаються до OpenStreetMap.", "big": "Відкрити більшу карту", "map": "Карта"}};
+var I18N={"de": {"lang_label": "Sprache wählen", "eyebrow": "Anfahrt", "title": "Hier findest du mich", "show": "Karte anzeigen", "note": "Beim Laden der Karte werden Daten an OpenStreetMap übertragen.", "big": "Größere Karte öffnen", "map": "Karte"}, "en": {"lang_label": "Choose language", "eyebrow": "Directions", "title": "Where to find me", "show": "Show map", "note": "Loading the map transfers data to OpenStreetMap.", "big": "Open larger map", "map": "Map"}, "tr": {"lang_label": "Dil seçin", "eyebrow": "Ulaşım", "title": "Beni burada bulabilirsiniz", "show": "Haritayı göster", "note": "Harita yüklenirken OpenStreetMap’e veri aktarılır.", "big": "Büyük haritayı açın", "map": "Harita"}, "ja": {"lang_label": "言語を選択", "eyebrow": "アクセス", "title": "ここで会えます", "show": "地図を表示", "note": "地図を読み込むと、データがOpenStreetMapに送信されます。", "big": "大きな地図を開く", "map": "地図"}, "zh": {"lang_label": "选择语言", "eyebrow": "交通路线", "title": "在这里找到我", "show": "显示地图", "note": "加载地图时，数据将传输至OpenStreetMap。", "big": "打开大地图", "map": "地图"}, "uk": {"lang_label": "Обрати мову", "eyebrow": "Як дістатися", "title": "Де мене знайти", "show": "Показати карту", "note": "Під час завантаження карти дані передаються до OpenStreetMap.", "big": "Відкрити більшу карту", "map": "Карта"},
+"ru":{"lang_label":"Выбрать язык","eyebrow":"Как добраться","title":"Где меня найти","show":"Показать карту","note":"При загрузке карты данные передаются в OpenStreetMap.","big":"Открыть большую карту","map":"Карта"}};
 (function(){
   function render(){ applyStatic(); document.title=T('map'); var f=document.querySelector('.map iframe'); if(f) f.title=T('map'); stFit('.note'); stPostHeight(); }
   ST_ON_LANG=render; mountLangSwitcher(document.getElementById('wrap')); render();

@@ -1,7 +1,8 @@
 /* Defi Liga Seiten-Embeds (defi-main.html, defi-club.html?liga=heerdt|wetten). Live, keine Vorschau-Logik. */
 (function(){
-var LANGS=['de','en','tr','ja','zh','uk'], LBL={de:'DE',en:'EN',tr:'TR',ja:'日本語',zh:'中文',uk:'УКР'};
-var LOC={de:'de-DE',en:'en-GB',tr:'tr-TR',ja:'ja-JP',zh:'zh-CN',uk:'uk-UA'}, KEY='serdartennis_lang_v2';
+/* Sprachliste und Umschalter: lang-switch.js (gemeinsam für alle Embeds) */
+var META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de'}}, LANGS=window.ST_LANG_LIST||['de'];
+var LOC={}; LANGS.forEach(function(l){ LOC[l]=META[l].locale; }); var KEY='serdartennis_lang_v2';
 function detect(){ var q=(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]; if(LANGS.indexOf(q)>=0) return q;
   try{ var s=localStorage.getItem(KEY); if(LANGS.indexOf(s)>=0) return s; }catch(e){} return 'de'; }
 var LANG=detect();
@@ -149,7 +150,8 @@ uk:{pb:'Жінки та чоловіки грають окремі плей-оф
  er:'Рейтинг',hra:'Рейтинг і',hrb:'матчі',pr:'Тут ви бачите лише гравців і матчі цієї ліги. Таблиця оновлюється в реальному часі.',
  eb:'Плей-оф',hba:'Плей-оф і',hbb:'фінал',
  sep_t:'Попередній перегляд: окремі дані',sep_p:'Ця сторінка завантажує лише дані з <code>liga = {liga}</code>. Реєстрації, результати й рейтинг іншої ліги тут ніколи не з’являються.',
- sep_w:'Рейтинг показує демо-дані (Player A–L).',sep_h:'Рейтинг показує демо-дані (Player A–L).',log:'Випробувано в попередньому перегляді (нічого не надіслано): {kind} → ліга «{liga}»',k_a:'Реєстрація',k_e:'Результат'}
+ sep_w:'Рейтинг показує демо-дані (Player A–L).',sep_h:'Рейтинг показує демо-дані (Player A–L).',log:'Випробувано в попередньому перегляді (нічого не надіслано): {kind} → ліга «{liga}»',k_a:'Реєстрація',k_e:'Результат'},
+ru:{"pb":"Женщины и мужчины играют отдельные плей-офф: в каждом – лучшие 8 своей лиги.","g_lbl":"Лига","pv":"ПРЕДПРОСМОТР – не опубликовано. Формы здесь ничего не отправляют.","pick":"Выбери свою лигу","bh":"Heerdter TV · Дюссельдорф · для членов клуба","bw":"SV Union Wetten · Кевелар · для всех","hero_p":"<b>Бросайте вызов – Играйте – Заводите новые знакомства – Расширяйте свой теннисный круг!</b>","e1":"01 · Идея","h1a":"Что такое","h1b":"Defi Liga?","p11":"<b>Бросайте вызов – Играйте – Заводите новые знакомства – Расширяйте свой теннисный круг!</b>","p12":"Добро пожаловать в Defi Liga!<br>Это теннисная лига, которую проводит только Serdar Tennis.","p13":"<b>Принцип простой:</b> вы бросаете вызов другим игрокам своей лиги и играете матч. За каждый сыгранный матч вы получаете очко или очки.<br>Свои очки вы видите в реальном времени в рейтинге своей лиги.","p14":"Сразу после окончания сезона лиги первые 8 игроков рейтинга выходят в плей-офф.<br>В плей-офф первые пары определяются по вашему месту в лиге.","p15":"Играйте больше матчей, набирайте больше очков, поднимайтесь в рейтинге!","p16":"Все подробности о турнире вы найдёте ниже.","e2":"02 · Очки","h2a":"","h2b":"Начисление очков","ppm":"Очки за матч","w3":"3 – победа","l1":"1 – поражение","n0":"0 – неявка","bon":"+1 – бонус за вызов: ты бросил(а) вызов и выиграл(а)? Тогда ты получаешь 3 + 1 = 4 очка.","e3":"03 · Участие","h3a":"Как","h3b":"участвовать","p3":"Регистрацию, результаты и рейтинг ты найдёшь на странице своего клуба.","e4":"04 · Плей-офф","h4a":"Плей-офф и","h4b":"финал","p41":"Лига длится с {start} до середины июля 2027 года. Затем у нас перерыв на 4 недели на летние каникулы. С {aug} мы играем оставшиеся матчи. Лига заканчивается {end}. После этого лучшие 8 игроков каждой лиги играют плей-офф.","p42":"В последние 2 недели сентября 2027 года проходят четвертьфиналы и полуфиналы.","p43":"Heerdt: финал проходит на мероприятии «Hot in Heerdt». Дату определяет клуб.","p44":"Wetten: финал состоится {date}. Дата предварительная и может измениться.","p45":"Лучшие получают кубок и медали.","go":"К твоей лиге","back":"← Правила DEFI Liga","club":"Клуб","addr":"Адрес","who":"Кто может участвовать?","who_h":"Члены Heerdter TV от 18 лет","who_w":"Все от 18 лет – членство не требуется","start":"Старт","fee":"Вступительный взнос","fin":"Финал","fin_h":"На мероприятии «Hot in Heerdt». Дату определяет клуб.","fin_w":"{date} – <em>предварительно, может ещё измениться</em>","contact":"Контакт","ef":"Регистрация и результаты","hfa":"Участвуй и","hfb":"сообщай результат","pf":"Победитель сообщает результат. Что-то не так? Тогда напиши мне в течение 2 дней в WhatsApp или по e-mail.","er":"Рейтинг","hra":"Рейтинг и","hrb":"матчи","pr":"Здесь ты видишь только игроков и матчи этой лиги. Таблица обновляется в реальном времени.","eb":"Плей-офф","hba":"Плей-офф и","hbb":"финал","sep_t":"Предпросмотр: раздельные данные","sep_p":"Эта страница загружает только данные с <code>liga = {liga}</code>. Регистрации, результаты и рейтинг другой лиги здесь никогда не появляются.","sep_w":"Рейтинг показывает демо-данные (Player A–L).","sep_h":"Рейтинг показывает демо-данные (Player A–L).","log":"Опробовано в предпросмотре (ничего не отправлено): {kind} → лига «{liga}»","k_a":"Регистрация","k_e":"Результат"}
 };
 function T(k,v){ if(k==='__start') return D(2027,5,10,true); var s=(I[LANG]||I.de)[k]; if(s==null) s=I.de[k]; return String(s).replace(/\{(\w+)\}/g,function(_,x){ return v&&v[x]!=null?v[x]:''; }); }
 function D(y,m,d,wd){ return new Intl.DateTimeFormat(LOC[LANG],{weekday:wd?'long':undefined,day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d))); }
@@ -157,11 +159,10 @@ var PAGE=document.body.getAttribute('data-page'), LIGA=PAGE==='main'?'alle':ST_L
 var SITE='https://www.serdartennis.com'; /* eigene Domain: kein Umweg über die alte wixsite-Adresse (Weiterleitung, Neuladen) */
 var URLS={main:SITE+'/defi-liga',heerdt:SITE+'/defi-liga-heerdt',wetten:SITE+'/defi-liga-wetten'};
 function render(){
-  document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
+  document.documentElement.lang=(META[LANG]||{html:LANG}).html;
   var v={start:D(2027,5,10),aug:D(2027,8,16),end:D(2027,9,18),date:D(2027,9,25,true),liga:LIGA};
   document.querySelectorAll('[data-t]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-t'),v); });
   document.querySelectorAll('[data-club]').forEach(function(e){ e.style.display=e.getAttribute('data-club')===LIGA?'':'none'; });
-  document.querySelectorAll('.lsw button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-l')===LANG); });
   document.querySelectorAll('[data-go]').forEach(function(a){ a.href=URLS[a.getAttribute('data-go')]; a.target='_top'; });
   document.querySelectorAll('.gsw button').forEach(function(b){ var g=b.getAttribute('data-g'); b.textContent=stGName(LANG,g); b.classList.toggle('on',g===ST_G); b.setAttribute('aria-selected',String(g===ST_G)); });
   post({type:'st-height',height:Math.ceil(document.documentElement.scrollHeight)});
@@ -174,11 +175,9 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[data-go
   post({type:'defiGo',to:to,path:(to==='main'?'/defi-liga':'/defi-liga-'+to)});
   setTimeout(function(){ try{ window.top.location.href=href; }catch(x){ try{ window.open(href,'_top'); }catch(y){} } },600);
 });
-function setLang(l){ LANG=l; try{ localStorage.setItem(KEY,l); }catch(e){} render(); /* Unter-Embeds hören auf das storage-Event */ }
+function setLang(l,persist){ LANG=l; if(persist!==false){ try{ localStorage.setItem(KEY,l); }catch(e){} } render(); /* Unter-Embeds hören auf das storage-Event */ }
 var sw=document.querySelector('.lsw');
-if(sw){ sw.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'+LANGS.map(function(l){ return '<button type="button" data-l="'+l+'">'+LBL[l]+'</button>'; }).join('');
-  sw.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setLang(b.getAttribute('data-l')); }); }
-window.addEventListener('storage',function(e){ if(e.key===KEY&&LANGS.indexOf(e.newValue)>=0&&e.newValue!==LANG){ LANG=e.newValue; render(); } });
+if(sw&&window.stLangSwitcher) stLangSwitcher(sw,{get:function(){ return LANG; },set:setLang}); /* gleicher Umschalter wie auf allen Seiten; storage-Sync inklusive */
 /* Unter-Embeds laden, eigene Sprachumschalter ausblenden, Höhe anpassen */
 var frames=[].slice.call(document.querySelectorAll('iframe[data-src]'));
 frames.forEach(function(f){

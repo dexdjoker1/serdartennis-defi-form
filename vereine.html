@@ -103,18 +103,11 @@
 <script>
 (function(){ if(/[?&]first=wet\b/.test(location.search)){ var g=document.querySelector('.grid'), w=g&&g.querySelector('.card.w'); if(w) g.insertBefore(w,g.firstElementChild); } })();
 </script>
-<script>
+<script src="lang-switch.js?v=1"></script><script>
 (function(){
 /* ST i18n core (shared pattern with anmelden.html) */
-var ST_LANGS=['de','en','tr','ja','zh','uk'];
-var LANG_META={
-  de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'},
-  en:{locale:'en-GB',html:'en',label:'EN',name:'English'},
-  tr:{locale:'tr-TR',html:'tr',label:'TR',name:'Türkçe'},
-  ja:{locale:'ja-JP',html:'ja',label:'日本語',name:'日本語'},
-  zh:{locale:'zh-CN',html:'zh-CN',label:'中文',name:'简体中文'},
-  uk:{locale:'uk-UA',html:'uk',label:'УКР',name:'Українська'}
-};
+var ST_LANGS=(window.ST_LANG_LIST||['de']).slice();
+var LANG_META=window.ST_LANG_META||{de:{locale:'de-DE',html:'de',label:'DE',name:'Deutsch'}}; /* Sprachliste: lang-switch.js */
 var LANG_KEY='serdartennis_lang_v2';
 function normLang(s){ if(!s) return null; s=String(s).toLowerCase().replace(/_/g,'-'); var b=s.split('-')[0]; return LANG_META[b]?b:null; }
 function detectLang(){
@@ -142,25 +135,9 @@ function applyStatic(root){
   (root||document).querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML=T(e.getAttribute('data-i18n-html')); });
 }
 var ST_ON_LANG=function(){};
-function mountLangSwitcher(host){
-  var w=document.createElement('div'); w.className='langsw';
-  function build(){
-    var m=LANG_META[LANG];
-    w.innerHTML='<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+stEsc(T('lang_label'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+m.label+'</span></button><div class="langmenu" hidden role="listbox">'+
-      ST_LANGS.map(function(k){ var x=LANG_META[k]; return '<button type="button" role="option" class="'+(k===LANG?'on':'')+'" data-lang="'+k+'" aria-selected="'+(k===LANG)+'" lang="'+x.html+'"><span>'+x.label+'</span><span class="ln">'+x.name+'</span></button>'; }).join('')+'</div>';
-  }
-  function close(){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); if(mn&&!mn.hidden){ mn.hidden=true; b.setAttribute('aria-expanded','false'); } }
-  w.addEventListener('click',function(e){
-    e.stopPropagation();
-    var o=e.target.closest('[data-lang]');
-    if(o){ var l=o.getAttribute('data-lang'); close(); if(l!==LANG){ setLang(l); build(); ST_ON_LANG(); } return; }
-    if(e.target.closest('.langbtn')){ var mn=w.querySelector('.langmenu'), b=w.querySelector('.langbtn'); mn.hidden=!mn.hidden; b.setAttribute('aria-expanded',String(!mn.hidden)); }
-  });
-  document.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  window.addEventListener('storage',function(e){ if(e.key===LANG_KEY&&LANG_META[e.newValue]&&e.newValue!==LANG){ setLang(e.newValue,false); build(); ST_ON_LANG(); } });
-  build(); host.insertBefore(w,host.firstChild);
-  return {rebuild:build};
+function mountLangSwitcher(host){ /* gemeinsamer Umschalter aus lang-switch.js */
+  if(!window.stLangSwitcher) return {rebuild:function(){}};
+  return stLangSwitcher(host,{get:function(){ return LANG; },set:function(l,persist){ setLang(l,persist); ST_ON_LANG(); },label:function(){ return T('lang_label'); }});
 }
 var stLastH=0;
 function stPostHeight(){ try{ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-stLastH)<2) return; stLastH=h; window.parent.postMessage({type:'st-height',height:h},'*'); }catch(e){} }
@@ -170,7 +147,8 @@ function stFit(sel,ratio){
     while(e.scrollWidth>e.clientWidth+0.5 && fs>min){ fs-=0.25; e.style.fontSize=fs+'px'; }
   });
 }
-var I18N={"de": {"lang_label": "Sprache wählen", "eyebrow": "Vereine", "title": "Welcher Verein passt zu mir?", "addr": "Adresse", "courts": "Plätze", "htv_courts": "5 Plätze: 4 Sand, 1 Hart", "htv_courts_s": "Training auf dem Sandplatz", "price": "Preis", "mem": "Mitglieder", "non": "Nichtmitglieder", "all": "Für alle", "plus": "{p} + {fee} Platzgebühr", "per": "pro Training, geteilt durch die Gruppe", "park": "Parken", "park_t": "Parkplätze am Eingang", "signup": "Hier anmelden", "become": "Mitglied werden", "wet_courts": "3 Sandplätze"}, "en": {"lang_label": "Choose language", "eyebrow": "Clubs", "title": "Which club is right for me?", "addr": "Address", "courts": "Courts", "htv_courts": "5 courts: 4 clay, 1 hard", "htv_courts_s": "Training on a clay court", "price": "Price", "mem": "Members", "non": "Non-members", "all": "For everyone", "plus": "{p} + {fee} court fee", "per": "per session, split across the group", "park": "Parking", "park_t": "Parking at the entrance", "signup": "Sign up here", "become": "Become a member", "wet_courts": "3 clay courts"}, "tr": {"lang_label": "Dil seçin", "eyebrow": "Kulüpler", "title": "Hangi kulüp bana uygun?", "addr": "Adres", "courts": "Kortlar", "htv_courts": "5 kort: 4 toprak, 1 sert", "htv_courts_s": "Antrenmanlar toprak kortta", "price": "Fiyat", "mem": "Üyeler", "non": "Üye olmayanlar", "all": "Herkes için", "plus": "{p} + {fee} kort ücreti", "per": "antrenman başına, gruba bölünür", "park": "Otopark", "park_t": "Girişte otopark var", "signup": "Buradan kaydolun", "become": "Üye olun", "wet_courts": "3 toprak kort"}, "ja": {"lang_label": "言語を選択", "eyebrow": "クラブ", "title": "自分に合うクラブは？", "addr": "住所", "courts": "コート", "htv_courts": "5面：クレー4面、ハード1面", "htv_courts_s": "トレーニングはクレーコートで行います", "price": "料金", "mem": "会員", "non": "非会員", "all": "全員", "plus": "{p} + コート代{fee}", "per": "1回あたり、グループで分担", "park": "駐車場", "park_t": "入口に駐車場があります", "signup": "こちらから登録", "become": "会員になる", "wet_courts": "クレーコート3面"}, "zh": {"lang_label": "选择语言", "eyebrow": "俱乐部", "title": "哪个俱乐部适合我？", "addr": "地址", "courts": "场地", "htv_courts": "5片场地：4片红土，1片硬地", "htv_courts_s": "训练在红土场进行", "price": "价格", "mem": "会员", "non": "非会员", "all": "所有人", "plus": "{p} + {fee}场地费", "per": "每次训练，由小组分摊", "park": "停车", "park_t": "入口处有停车位", "signup": "在此报名", "become": "成为会员", "wet_courts": "3片红土场地"}, "uk": {"lang_label": "Обрати мову", "eyebrow": "Клуби", "title": "Який клуб мені підходить?", "addr": "Адреса", "courts": "Корти", "htv_courts": "5 кортів: 4 ґрунтові, 1 хард", "htv_courts_s": "Тренування на ґрунтовому корті", "price": "Ціна", "mem": "Члени клубу", "non": "Не члени клубу", "all": "Для всіх", "plus": "{p} + {fee} плата за корт", "per": "за тренування, розділено на групу", "park": "Паркування", "park_t": "Паркування біля входу", "signup": "Записатися тут", "become": "Стати членом", "wet_courts": "3 ґрунтові корти"}};
+var I18N={"de": {"lang_label": "Sprache wählen", "eyebrow": "Vereine", "title": "Welcher Verein passt zu mir?", "addr": "Adresse", "courts": "Plätze", "htv_courts": "5 Plätze: 4 Sand, 1 Hart", "htv_courts_s": "Training auf dem Sandplatz", "price": "Preis", "mem": "Mitglieder", "non": "Nichtmitglieder", "all": "Für alle", "plus": "{p} + {fee} Platzgebühr", "per": "pro Training, geteilt durch die Gruppe", "park": "Parken", "park_t": "Parkplätze am Eingang", "signup": "Hier anmelden", "become": "Mitglied werden", "wet_courts": "3 Sandplätze"}, "en": {"lang_label": "Choose language", "eyebrow": "Clubs", "title": "Which club is right for me?", "addr": "Address", "courts": "Courts", "htv_courts": "5 courts: 4 clay, 1 hard", "htv_courts_s": "Training on a clay court", "price": "Price", "mem": "Members", "non": "Non-members", "all": "For everyone", "plus": "{p} + {fee} court fee", "per": "per session, split across the group", "park": "Parking", "park_t": "Parking at the entrance", "signup": "Sign up here", "become": "Become a member", "wet_courts": "3 clay courts"}, "tr": {"lang_label": "Dil seçin", "eyebrow": "Kulüpler", "title": "Hangi kulüp bana uygun?", "addr": "Adres", "courts": "Kortlar", "htv_courts": "5 kort: 4 toprak, 1 sert", "htv_courts_s": "Antrenmanlar toprak kortta", "price": "Fiyat", "mem": "Üyeler", "non": "Üye olmayanlar", "all": "Herkes için", "plus": "{p} + {fee} kort ücreti", "per": "antrenman başına, gruba bölünür", "park": "Otopark", "park_t": "Girişte otopark var", "signup": "Buradan kaydolun", "become": "Üye olun", "wet_courts": "3 toprak kort"}, "ja": {"lang_label": "言語を選択", "eyebrow": "クラブ", "title": "自分に合うクラブは？", "addr": "住所", "courts": "コート", "htv_courts": "5面：クレー4面、ハード1面", "htv_courts_s": "トレーニングはクレーコートで行います", "price": "料金", "mem": "会員", "non": "非会員", "all": "全員", "plus": "{p} + コート代{fee}", "per": "1回あたり、グループで分担", "park": "駐車場", "park_t": "入口に駐車場があります", "signup": "こちらから登録", "become": "会員になる", "wet_courts": "クレーコート3面"}, "zh": {"lang_label": "选择语言", "eyebrow": "俱乐部", "title": "哪个俱乐部适合我？", "addr": "地址", "courts": "场地", "htv_courts": "5片场地：4片红土，1片硬地", "htv_courts_s": "训练在红土场进行", "price": "价格", "mem": "会员", "non": "非会员", "all": "所有人", "plus": "{p} + {fee}场地费", "per": "每次训练，由小组分摊", "park": "停车", "park_t": "入口处有停车位", "signup": "在此报名", "become": "成为会员", "wet_courts": "3片红土场地"}, "uk": {"lang_label": "Обрати мову", "eyebrow": "Клуби", "title": "Який клуб мені підходить?", "addr": "Адреса", "courts": "Корти", "htv_courts": "5 кортів: 4 ґрунтові, 1 хард", "htv_courts_s": "Тренування на ґрунтовому корті", "price": "Ціна", "mem": "Члени клубу", "non": "Не члени клубу", "all": "Для всіх", "plus": "{p} + {fee} плата за корт", "per": "за тренування, розділено на групу", "park": "Паркування", "park_t": "Паркування біля входу", "signup": "Записатися тут", "become": "Стати членом", "wet_courts": "3 ґрунтові корти"},
+"ru":{"lang_label":"Выбрать язык","eyebrow":"Клубы","title":"Какой клуб мне подходит?","addr":"Адрес","courts":"Корты","htv_courts":"5 кортов: 4 грунтовых, 1 хард","htv_courts_s":"Тренировки на грунтовом корте","price":"Цена","mem":"Члены клуба","non":"Не члены клуба","all":"Для всех","plus":"{p} + {fee} плата за корт","per":"за тренировку, делится на группу","park":"Парковка","park_t":"Парковка у входа","signup":"Записаться здесь","become":"Стать членом клуба","wet_courts":"3 грунтовых корта"}};
 function render(){
   applyStatic(); document.title=T('eyebrow');
   document.querySelectorAll('.p50').forEach(function(e){ e.textContent=eurFmt(5000,0); });
