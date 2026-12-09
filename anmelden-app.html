@@ -423,9 +423,9 @@
     const [y,mo,d] = iso.split('-').map(Number);
     return Date.UTC(y, mo-1, d);
   }
-  /* Geburtsjahr statt Geburtsdatum: Das Formular fragt nur das Jahr. Für das Backend (Feld birthDate, Format JJJJ-MM-TT) wird daraus der 31.12. dieses Jahres –
-     so gilt jemand im Zweifel als jünger (Minderjährigen-Schutz bleibt auf der sicheren Seite). Alte Datensätze mit vollem Datum bleiben unverändert. */
-  const BIRTH_MD = '12-31';
+  /* Geburtsjahr statt Geburtsdatum: Das Formular fragt nur das Jahr. Für das Backend (Feld birthDate, Format JJJJ-MM-TT) wird daraus der 01.01. dieses Jahres –
+     so gilt als volljährig, wer im laufenden Jahr 18 wird (Entscheidung Serdar, 9.12.2026). Alte Datensätze mit vollem Datum bleiben unverändert. */
+  const BIRTH_MD = '01-01';
   const toIso = v => /^\d{4}$/.test(String(v||'').trim()) ? String(v).trim()+'-'+BIRTH_MD : v;
   function ageOn(bd, ref){ bd = toIso(bd); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(bd||'')); if(!m) return null; const r = new Date(ref); let a = r.getUTCFullYear() - (+m[1]); const rm = r.getUTCMonth()+1, rd = r.getUTCDate(); if(rm < +m[2] || (rm === +m[2] && rd < +m[3])) a--; return a; }
   const minor = bd => { const a = ageOn(bd, ageRef()); return a !== null && a < 18; };
