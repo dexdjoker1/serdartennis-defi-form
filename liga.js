@@ -4,6 +4,22 @@
   window.ST_LIGA_SET=(q==='heerdt'||q==='wetten'||q==='alle');
   window.ST_LIGA=ST_LIGA_SET?q:'heerdt';
   window.ST_LIGA_CLUB={heerdt:'Heerdter TV',wetten:'SV Union Wetten'};
+  /* Damen/Herren (Dez 2026): 4 getrennte Ligen = Verein x Geschlecht. ?g=damen|herren, sonst letzte eigene Wahl in diesem Verein (localStorage), sonst Voreinstellung des Vereins (Heerdt: Damen, Wetten: Herren).
+     Zeilen/Daten ohne geschlecht zählen als herren (rückwärtskompatibel). */
+  /* Letzte Wahl wird JE VEREIN gespeichert (Heerdt und Wetten getrennt), damit die Voreinstellung des Vereins gilt.
+     Reihenfolge: ?g=damen|herren > letzte eigene Wahl in diesem Verein > Voreinstellung (Heerdt: damen, Wetten: herren). */
+  var GL=(ST_LIGA==='wetten')?'wetten':'heerdt', GK='serdartennis_defi_g_'+GL, gq=(location.search.match(/[?&]g=([a-z]+)/)||[])[1], gs=null;
+  try{ gs=localStorage.getItem(GK); }catch(e){}
+  window.ST_G_KEY=GK;
+  window.ST_G_DEFAULT=GL==='wetten'?'herren':'damen';
+  window.ST_G_OK=function(g){ return g==='damen'||g==='herren'; };
+  window.ST_G_SET=ST_G_OK(gq);
+  window.ST_G=ST_G_SET?gq:(ST_G_OK(gs)?gs:ST_G_DEFAULT);
+  window.stGOf=function(v){ return v==='damen'?'damen':'herren'; };
+  window.stSetG=function(g){ if(!ST_G_OK(g)) return; window.ST_G=g; try{ localStorage.setItem(GK,g); }catch(e){} };
+  window.ST_G_LX={de:{damen:'Damen',herren:'Herren'},en:{damen:'Women',herren:'Men'},tr:{damen:'Kadınlar',herren:'Erkekler'},
+    ja:{damen:'女子',herren:'男子'},zh:{damen:'女子',herren:'男子'},uk:{damen:'Жінки',herren:'Чоловіки'}};
+  window.stGName=function(lang,g){ var p=ST_G_LX[lang]||ST_G_LX.de; return p[stGOf(g)]; };
   window.ST_LIGA_NAME={heerdt:'Defi Liga Heerdt',wetten:'Defi Liga Wetten'};
   window.ST_WET_FINAL=[2027,9,25]; /* vorläufig */
   window.ST_SITE='https://akdagserdar47.wixsite.com/serdartennis';
