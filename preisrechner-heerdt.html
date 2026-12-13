@@ -174,13 +174,15 @@ ru:{"lang_label":"Выбрать язык","eyebrow":"Калькулятор ц�
   // Preis pro Person und Training in Cent
   var MEMBER = {1:5000, 2:2500, 3:1667, 4:1250};
   var GUEST  = {1:6000, 2:3000, 3:2000, 4:1500};
+  // HTV Nichtmitglieder: 15 € Platzgebühr (geteilt durch die Gruppe); Wetten bleibt bei 10 €
+  var HTV_GUEST = {1:6500, 2:3250, 3:2167, 4:1625};
   var WEEKS = 20;
   var s = { club:'htv', mem:'ja', size:'4' };
 
   function eur(c){ return eurFmt(c); }
   function calc(st){
     var member = st.club==='htv' && st.mem==='ja';
-    var pp = (member ? MEMBER : GUEST)[st.size];
+    var pp = (member ? MEMBER : st.club==='htv' ? HTV_GUEST : GUEST)[st.size];
     return { member:member, pp:pp, total:pp*WEEKS };
   }
   window.__calc = function(club,mem,size){ var r = calc({club:club,mem:mem,size:String(size)}); return {pp:eur(r.pp), total:eur(r.total), member:r.member}; };
@@ -203,7 +205,7 @@ ru:{"lang_label":"Выбрать язык","eyebrow":"Калькулятор ц�
     function apply(){
       document.getElementById('pp').textContent = eur(r.pp);
       document.getElementById('tot').textContent = eur(r.total);
-      document.getElementById('note').textContent = r.member ? T('fee_none') : T('fee_incl',{fee:eurFmt(1000,0)});
+      document.getElementById('note').textContent = r.member ? T('fee_none') : T('fee_incl',{fee:eurFmt(s.club==='htv'?1500:1000,0)});
       fitBox();
       stPostHeight();
       res.classList.remove('out');
