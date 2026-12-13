@@ -392,7 +392,8 @@
   const WIDERRUF_URL = 'https://dexdjoker1.github.io/serdartennis-defi-form/widerruf.html?v=2';
   const PHONE = '+4915901007838', PHONE_TXT = '+49 1590 100 7838', MAIL = 'info.serdartennis@gmail.com';
   const LESSON = {1:5000, 2:2500, 3:1667, 4:1250};
-  const COURT = 1000;
+  const COURT = 1000; // SV Union Wetten
+  const COURT_HTV = 1500; // Heerdter TV: Platzgebühr für Nichtmitglieder
   const MEMBER = LESSON;
   const GUEST  = {1:6000, 2:3000, 3:2000, 4:1500};
   const WEEKS = 20, MAX = 4, HOUR = 36e5, DAY = 864e5;
@@ -411,7 +412,8 @@
   const cn = c => `<span translate="no" class="notranslate">${CLUBS[c].name}</span>`;
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const T = (club, member) => (club==='htv' && member) ? MEMBER : GUEST;
-  const courtShare = (club, member, n) => (club==='htv' && member) ? 0 : Math.round(COURT / Math.min(MAX, Math.max(1, n||1)));
+  const courtFee = club => club==='htv' ? COURT_HTV : COURT;
+  const courtShare = (club, member, n) => (club==='htv' && member) ? 0 : Math.round(courtFee(club) / Math.min(MAX, Math.max(1, n||1)));
   const priceOf = (club, member, size, n) => LESSON[Math.min(MAX, Math.max(1, size))] + courtShare(club, member, n==null ? size : n);
   const rng = (a, b, short) => {
     const f = short ? eurS : eur;
@@ -626,7 +628,7 @@
     let h = `<section class="view"><h2>${t('where')}</h2><div class="clubs">`;
     ['htv','wet'].forEach(c => {
       const free = SLOTS.filter(s => s.club===c).reduce((a,s) => a+occ(s.id).free, 0);
-      const price = c==='htv' ? t('price_from_htv',{mem:eurS(MEMBER[4]), guest:eurS(GUEST[4])}) : t('price_from',{price:eurS(GUEST[4])});
+      const price = c==='htv' ? t('price_from_htv',{mem:eurS(MEMBER[4]), guest:eurS(LESSON[4]+courtShare('htv',false,4))}) : t('price_from',{price:eurS(GUEST[4])});
       const freeTxt = free===1 ? t('free_1') : t('free_n',{n:free});
       h += `<button class="card club" data-club="${c}"><span class="mono logo" translate="no"><img src="${CLUBS[c].logo}" alt="${CLUBS[c].short}"></span><span><span class="t">${cn(c)}</span><span class="d">${CLUBS[c].days.map(d => dayShort(d)).join(', ')} · ${price} ${t('per_person')}</span><span class="free">${freeTxt}</span></span><span class="chev">›</span></button>`;
     });
@@ -673,7 +675,7 @@
     });
     return h + '</section>';
   }
-  const feeNote = (club, member, n) => (club==='htv' && member) ? t('fee_member') : n===1 ? t('fee_1',{fee:eurS(COURT)}) : club!=='htv' ? t('fee_all',{fee:eurS(COURT)}) : t('fee_n',{fee:eurS(COURT)});
+  const feeNote = (club, member, n) => (club==='htv' && member) ? t('fee_member') : n===1 ? t('fee_1',{fee:eurS(courtFee(club))}) : club!=='htv' ? t('fee_all',{fee:eurS(courtFee(club))}) : t('fee_n',{fee:eurS(courtFee(club))});
   const ptab = (tab, hi) => '<div class="ptab" aria-label="'+esc(t('price_title'))+'">' + [1,2,3,4].map(n => `<div class="${n===hi?'on':''}">${t('pers',{n})}<b>${eurS(tab[n])}</b></div>`).join('') + '</div>';
   function nonMembersFor(st, size, excl){
     if(st.club!=='htv') return size;
@@ -700,12 +702,12 @@
     const fee = feeNote(st.club, member, known ? nm : size);
     if(excl){
       const title = size===1 ? t('private') : t('price_title');
-      const dividedPrice = member ? eur(LESSON[1]) : eur(LESSON[1]+COURT);
+      const dividedPrice = member ? eur(LESSON[1]) : eur(LESSON[1]+courtFee(st.club));
       const row = size>1
         ? `<div class="row"><span>${t('divided',{price:dividedPrice, n:size})}</span><b>${ppTxt} ${t('pp')}</b></div>`
         : `<div class="row"><span>${t('per_training')}</span><b>${ppTxt}</b></div>`;
       const note = (size>1 ? t('each_pays')+' ' : '') + fee;
-      const groupTot = member ? LESSON[1]*WEEKS : (LESSON[1]+COURT)*WEEKS;
+      const groupTot = member ? LESSON[1]*WEEKS : (LESSON[1]+courtFee(st.club))*WEEKS;
       return `<div class="price" id="price"><div class="rl">${title}</div>${ptab(LESSON,size)}${row}`+
         `<div class="line"></div><div class="tot"><span>${size>1?t('season_share'):t('season')}<small>${t('weeks20')}</small></span><b>${seasonTxt}</b></div>`+
         (size>1 ? `<div class="row"><span>${t('now_for',{n:size})}</span><b>${eur(groupTot)}</b></div>` : '')+
