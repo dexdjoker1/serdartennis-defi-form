@@ -172,7 +172,7 @@ textarea{font-size:16px;min-height:44px}}
 <input type="number" id="a_gj" name="geburtsjahr" inputmode="numeric" placeholder="z. B. 1990" data-i18n-ph="gj_ph" min="1920" max="2010"></div></div><div class="f mt grow">
 <label for="a_an" data-i18n="an">Anmerkungen (freiwillig)</label><textarea id="a_an" name="anmerkungen" maxlength="300"></textarea></div><label class="chk mt"><input type="checkbox" id="a_mg">
 <span data-x="member">Ich bin Mitglied im Heerdter TV.</span></label><label class="chk mt"><input type="checkbox" id="a_ds"><span data-x="ds">Ich habe die 
-<a href="https://akdagserdar47.wixsite.com/serdartennis/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
+<a href="https://www.serdartennis.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
 <div class="hp" aria-hidden="true"><input type="text" id="a_hp" tabindex="-1" autocomplete="off"></div><div class="msg" id="a_msg" role="alert"></div>
 <button class="btn" type="submit" id="a_btn" data-i18n="btn_a">Jetzt anmelden</button></form><form id="formE" class="hide" novalidate autocomplete="on"><div class="mnote" id="ptsMob"><b data-i18n="points">Punkte:</b>
 <span class="pv">Trag das Ergebnis ein.</span></div><div class="f" id="e_gw"><span class="lab" data-i18n="g_lbl">Liga</span><div class="seg" id="e_g" role="radiogroup"><button type="button" data-g="damen" data-i18n="g_damen" aria-pressed="false">Damen</button><button type="button" data-g="herren" data-i18n="g_herren" aria-pressed="false">Herren</button></div></div><div class="grid2 one mt"><div class="f"><label for="e_fo"><span class="d" data-i18n="fo_full">Forderer (hat gefordert)</span><span class="mo" data-i18n="fo">Forderer</span></label><select id="e_fo">
@@ -189,7 +189,7 @@ textarea{font-size:16px;min-height:44px}}
 <input type="email" id="e_em" autocomplete="email" maxlength="120"></div>
 <div class="note mt" data-i18n="note">Nur in der WhatsApp-Gruppe angekündigte Matches zählen. Alle Ergebnisse werden vor der Wertung geprüft.</div><label class="chk" style="margin-top:8px">
 <input type="checkbox" id="e_wa"><span data-i18n="wa">Das Match wurde vorher in der WhatsApp-Gruppe angekündigt.</span></label><label class="chk mt"><input type="checkbox" id="e_ds"><span data-x="ds">Ich habe die 
-<a href="https://akdagserdar47.wixsite.com/serdartennis/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
+<a href="https://www.serdartennis.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
 <div class="hp" aria-hidden="true"><input type="text" id="e_hp" tabindex="-1" autocomplete="off"></div><div class="msg" id="e_msg" role="alert"></div>
 <button class="btn" type="submit" id="e_btn" data-i18n="btn_e">Ergebnis senden</button></form><div class="done hide" id="done"><div class="ok"></div><h4 id="doneH">Danke!</h4><p id="doneP"></p>
 <button class="btn light" type="button" id="again">Zurück</button></div></main></div></div> 
@@ -307,7 +307,7 @@ function ptsWord(n){
 stLigaWAAll(I18N,["note","wa","err_wa"]);
 function stI18n(){
   applyStatic();
-  var CLUB='<span translate="no">'+ST_LIGA_CLUB[ST_LIGA]+'</span>', fee=stEsc(eurFmt(5000,0)), PRIV='<a href="https://akdagserdar47.wixsite.com/serdartennis/datenschutz" target="_blank" rel="noopener">'+stEsc(T('privacy'))+'</a>';
+  var CLUB='<span translate="no">'+ST_LIGA_CLUB[ST_LIGA]+'</span>', fee=stEsc(eurFmt(5000,0)), PRIV='<a href="https://www.serdartennis.com/datenschutz" target="_blank" rel="noopener">'+stEsc(T('privacy'))+'</a>';
   document.querySelectorAll('[data-x="a1"]').forEach(function(x){ x.innerHTML=(ST_LIGA==='wetten'?stEsc(stLX(LANG,'a1_wet')):T('a1',{club:CLUB})); });
   document.querySelectorAll('[data-x="a2"]').forEach(function(x){ x.textContent=T('a2',{fee:eurFmt(5000,0)}); });
   document.querySelectorAll('[data-x="member"]').forEach(function(x){ x.innerHTML=T('member',{club:CLUB}); });
