@@ -651,7 +651,7 @@
   const okIcon = '<div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
 
   const blank = () => ({vorname:'',nachname:'',email:'',tel:'',birthDate:'',parent:''});
-  const S = {step:1, club:null, day:null, slot:null, mode:'group', size:2, member:false, level:'', f:blank(), agb:false, ds:false, pc:false, last:null, wl:null, wlDone:null};
+  const S = {step:1, club:null, day:null, slot:null, mode:'excl', size:2, member:false, level:'', f:blank(), agb:false, ds:false, pc:false, last:null, wl:null, wlDone:null};
   const INVITE = (location.search.match(/[?&]invite=([A-Za-z0-9]+)/)||[])[1];
   const CONFIRM = (location.search.match(/[?&]confirm=([A-Za-z0-9.-]+)/)||[])[1];
   const CF = {state:CONFIRM?'loading':null, data:null};
@@ -799,10 +799,10 @@
     const s = slotById(S.slot), o = occ(S.slot), canEx = o.taken===0;
     if(!canEx) S.mode = 'group';
     let h = `<section class="view">${backBtn(2,t('back_slot'))}<h2>${t('how_book')}</h2><div class="card chosen">${slotLine(s)}<span class="r">${dots(o.taken)}</span></div><div class="modes">`;
-    h += `<div role="radio" tabindex="0" aria-checked="${S.mode==='group'}" class="card mode${S.mode==='group'?' on':''}" data-mode="group"><span class="h"><span class="radio"></span><span class="t">${t('mode_group')}</span></span><span class="d">${t('mode_group_d',{n:plural(o.free,'place')})}</span></div>`;
     h += `<div role="radio" tabindex="${canEx?0:-1}" aria-checked="${S.mode==='excl'}" class="card mode${S.mode==='excl'?' on':''}${canEx?'':' dis'}" data-mode="excl"${canEx?'':' aria-disabled="true"'}><span class="h"><span class="radio"></span><span class="t">${t('mode_excl')}</span></span>`+
       `<span class="d">${canEx?t('mode_excl_d'):t('mode_excl_off')}</span>`+
-      (S.mode==='excl' ? `<div class="inner"><div class="lbl">${t('we_are')}</div><div class="seg" data-k="size">${[1,2,3,4].map(n => `<button type="button" data-v="${n}" class="${S.size===n?'on':''}">${t('size_'+n)}</button>`).join('')}</div></div>` : '') + '</div></div>';
+      (S.mode==='excl' ? `<div class="inner"><div class="lbl">${t('we_are')}</div><div class="seg" data-k="size">${[1,2,3,4].map(n => `<button type="button" data-v="${n}" class="${S.size===n?'on':''}">${t('size_'+n)}</button>`).join('')}</div></div>` : '') + '</div>';
+    h += `<div role="radio" tabindex="0" aria-checked="${S.mode==='group'}" class="card mode${S.mode==='group'?' on':''}" data-mode="group"><span class="h"><span class="radio"></span><span class="t">${t('mode_group')}</span></span><span class="d">${t('mode_group_d',{n:plural(o.free,'place')})}</span></div></div>`;
     if(S.club==='htv') h += memberBlock(S,'member');
     const size = S.mode==='excl' ? S.size : Math.min(MAX, o.taken+1);
     return h + priceBox(S, size, S.mode==='excl') + `<p class="vatnote">${t('vat_note')}</p>` + `<button class="btn" data-act="toDetails">${t('next')}</button></section>`;
@@ -1103,7 +1103,7 @@
     const dy = t.closest('[data-day]'); if(dy){ S.day = +dy.getAttribute('data-day'); S.wl=null; render(); return; }
     const wl = t.closest('[data-wl]'); if(wl){ S.wl = wl.getAttribute('data-wl'); render(); const i = document.getElementById('wlmail'); if(i) i.focus(); return; }
     if(act==='wlsave'){ const i = document.getElementById('wlmail'), c = document.getElementById('wlc'); let bad = false; if(!mailOk(i.value.trim())){ i.classList.add('bad'); bad = true; } if(!c.checked){ document.getElementById('c-wlc').classList.add('bad'); bad = true; } if(bad) return; const slot = S.wl; API.call('joinWaitlist', {slot, email:i.value.trim().toLowerCase(), consent:true, lang:LANG}).then(r => { if(r && r.ok){ S.wlDone = slot; S.wl = null; render(); } else i.classList.add('bad'); }, () => i.classList.add('bad')); return; }
-    const sl = t.closest('[data-slot]'); if(sl){ S.slot = sl.getAttribute('data-slot'); S.mode='group'; S.size=2; go(3); return; }
+    const sl = t.closest('[data-slot]'); if(sl){ S.slot = sl.getAttribute('data-slot'); S.mode='excl'; S.size=2; go(3); return; }
     const sb = t.closest('.seg button'); if(sb){ const k = sb.parentNode.getAttribute('data-k'), v = sb.getAttribute('data-v'), st = INVITE?IV:S;
       if(k==='member') S.member = v==='1';
       if(k==='ivmember'){ grab(IV); IV.member = v==='1'; }
