@@ -501,7 +501,7 @@
   const eur = c => money(c, false);
   const eurS = c => money(c, Math.round(c)%100===0);
 
-  const BASE_URL = 'https://akdagserdar47.wixsite.com/serdartennis';
+  const BASE_URL = 'https://www.serdartennis.com';
   const AGB_URL = BASE_URL + '/agb', DS_URL = BASE_URL + '/datenschutz';
   const WIDERRUF_URL = 'https://dexdjoker1.github.io/serdartennis-defi-form/widerruf.html?v=2';
   const PHONE = '+4915901007838', PHONE_TXT = '+49 1590 100 7838', MAIL = 'info.serdartennis@gmail.com';
@@ -607,7 +607,7 @@
 
   /* ---- Backend bridge: page -> relay (Wix HTML element) -> Velo page code
      -> backend/booking.web.js. Replies come back as st-rpc-result. ---- */
-  const WIX_PAGE = 'https://akdagserdar47.wixsite.com/serdartennis/anmelden';
+  const WIX_PAGE = 'https://www.serdartennis.com/anmelden';
   const EMBED = /[?&]embed=wix/.test(location.search);
   const MOCK = /[?&]mock=1/.test(location.search);
   const LOAD_MS = Math.min(15000, Math.max(1000, parseInt((location.search.match(/[?&]loadTimeout=(\d+)/)||[])[1], 10) || 15000));
