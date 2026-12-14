@@ -75,6 +75,57 @@
     .txt > span{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:400;color:#1A1A1A;line-height:1.35;margin-top:2px;letter-spacing:-0.1px}
     .it.pause .txt{background:repeating-linear-gradient(45deg,var(--cream),var(--cream) 6px,#EFE3D0 6px,#EFE3D0 12px);border-radius:8px;padding:6px 10px;height:50px;margin-top:-6px}
   }
+
+  /* ===== Liquid Glass preview v2 (CSS only, 14.12.2026) – more visible, focus on buttons ===== */
+  html,body{background-color:var(--cream);
+    background-image:
+      radial-gradient(ellipse 46% 60% at 4% 6%, rgba(179,155,114,.55), rgba(179,155,114,0) 72%),
+      radial-gradient(ellipse 44% 60% at 98% 96%, rgba(94,109,85,.30), rgba(94,109,85,0) 72%),
+      radial-gradient(ellipse 34% 45% at 62% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 30% 40% at 30% 95%, rgba(217,205,184,.85), rgba(217,205,184,0) 72%);
+    background-repeat:no-repeat}
+  .box,.card{
+    background:linear-gradient(145deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.40) 55%, rgba(255,255,255,.46) 100%);
+    border:1px solid rgba(255,255,255,.75);
+    border-radius:20px;
+    -webkit-backdrop-filter:blur(22px) saturate(170%);
+    backdrop-filter:blur(22px) saturate(170%);
+    box-shadow:0 16px 40px rgba(61,58,54,.16), 0 2px 6px rgba(61,58,54,.08),
+      inset 0 1.5px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.45), inset -1px 0 0 rgba(255,255,255,.35),
+      inset 0 0 0 1px rgba(255,255,255,.30), inset 0 -1px 0 rgba(179,155,114,.35);
+  }
+  .right{background:var(--olive)}
+  /* unselected option buttons: frosted glass */
+  .seg button:not(.on){
+    background:linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.34));
+    border:1px solid rgba(255,255,255,.80);color:#1A1A1A;
+    -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+    box-shadow:0 3px 10px rgba(61,58,54,.10), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.28), inset 0 -1px 0 rgba(179,155,114,.25);
+  }
+  .seg button:not(.on):hover{border-color:rgba(94,109,85,.55)}
+  /* selected / primary olive buttons: glassy olive */
+  .seg button.on,.btn{
+    background:linear-gradient(165deg, #6E7F64 0%, #5E6D55 45%, #515F49 100%);
+    border:1px solid rgba(255,255,255,.38);color:#fff;
+    box-shadow:0 6px 16px rgba(61,58,54,.22), inset 0 1.5px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 -2px 6px rgba(0,0,0,.10);
+  }
+  .btn:hover{background:linear-gradient(165deg, #64755B 0%, #55634D 45%, #4A5743 100%)}
+  /* language chip */
+  .langbtn,.langmenu{
+    background:linear-gradient(160deg, rgba(255,255,255,.70), rgba(255,255,255,.42));
+    border-color:rgba(255,255,255,.85);
+    -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+    box-shadow:0 4px 14px rgba(61,58,54,.12), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .langmenu{background:rgba(255,255,255,.86)}
+  .cap{background:rgba(255,255,255,.45)}
+  @media (max-width:640px){.dot{box-shadow:0 0 0 3px rgba(255,255,255,.6)}}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+    .box,.card{background:#fff;border-color:var(--sand);box-shadow:0 4px 18px rgba(61,58,54,.08)}
+    .seg button:not(.on){background:var(--cream);border-color:var(--sand)}
+    .langbtn,.langmenu{background:#fff;border-color:var(--sand)}
+    .cap{background:#fff}
+  }
 </style>
 </head>
 <body>
