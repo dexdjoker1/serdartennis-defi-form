@@ -352,6 +352,49 @@
     .seg button:not(.on),.btn.light{background:#fff;border-color:var(--sand)}
     .langbtn,.langmenu{background:#fff;border-color:var(--sand)}
   }
+
+  /* ===== Mobile confirmation compact (14.12.2026): only step 5 (.doneview), only narrow widths (<=400px, Wix mobile frame 320px).
+     Same colours, fonts, texts; spacing/padding tightened. Calendar/map chooser opens as a popover inside its card. ===== */
+  @media (max-width:400px){
+    body:has(.doneview) .wrap{padding:8px 12px 10px}
+    body:has(.doneview) .langsw{margin-bottom:4px}
+    body:has(.doneview) header{margin-bottom:8px}
+    body:has(.doneview) h1:after{margin-top:6px}
+    body:has(.doneview) .sub{margin-top:6px}
+    .doneview .done{padding:12px 14px 10px}
+    .doneview .ok{width:40px;height:40px;margin-bottom:6px}
+    .doneview .ok svg{width:22px;height:22px}
+    .doneview .done .hint{margin-top:3px}
+    .doneview .status{margin-top:6px;padding:3px 10px}
+    .doneview .done .tiny{margin-top:6px!important}
+    .doneview .sum{margin-top:8px}
+    .doneview .sum div{padding:5px 0}
+    .doneview .block{padding:10px 14px;margin-top:8px}
+    .doneview .block h3{margin-bottom:2px}
+    .doneview .nsteps{margin-top:2px}
+    .doneview .nsteps li{padding:5px 0;gap:10px}
+    .doneview .prog{padding:8px 14px;margin-top:8px}
+    .doneview .prog .bar{margin-top:6px}
+    .doneview .prog .names{margin-top:5px}
+    .doneview .share{padding:10px 14px;margin-top:8px}
+    .doneview .share .code{margin-top:6px;padding:6px 10px}
+    .doneview .linkbox{margin-top:6px;padding:6px 10px}
+    .doneview .share .btn{margin-top:8px;min-height:44px}
+    .doneview .share .tiny{margin-top:6px}
+    .doneview .links{margin-top:6px}
+    .doneview details.more{margin-top:8px}
+    .doneview .btn.light[data-act="again"]{margin-top:10px;min-height:44px}
+    .doneview .block{position:relative}
+    .doneview .mappick{position:absolute;right:12px;z-index:25;margin-top:4px;background:#FBF6EE;box-shadow:0 12px 30px rgba(61,58,54,.22)}
+    .doneview #mappick{bottom:100%}
+    .doneview #calpick{bottom:calc(100% + 4px)}
+    .doneview .links{position:relative}
+    .doneview .share .btns2{grid-template-columns:1fr 1fr;gap:8px}
+    .doneview .share .btns2 .btn{padding:8px 6px;gap:5px}
+    .doneview .share .btns2 .btn svg{flex:0 0 18px}
+    .doneview .share .btns2 .btn.wa{font-size:12.5px}
+    .doneview .share .btns2 .btn.wa svg{width:16px;height:16px;flex-basis:16px}
+  }
 </style>
 </head>
 <body>
@@ -959,7 +1002,7 @@
       `<details class="more"><summary>${t('more')}</summary><p>${t('bring')}</p><p>${t('summer_break',{bfrom:breakFrom(), bto:breakTo()})}</p></details></div>` + contact();
     return h;
   }
-  function vDone(){ return `<section class="view">` + confirmation(S.last, {share:true}) + `<button class="btn light" data-act="again">${t('back_overview')}</button></section>`; }
+  function vDone(){ return `<section class="view doneview">` + confirmation(S.last, {share:true}) + `<button class="btn light" data-act="again">${t('back_overview')}</button></section>`; }
 
   function vInvite(){
     const sub = seasonSub();
@@ -992,7 +1035,12 @@
   }
   function postHeight(){
     const el = document.documentElement;
-    const h = Math.ceil(Math.max(el.scrollHeight, el.offsetHeight, document.body ? document.body.scrollHeight : 0));
+    let h = Math.ceil(Math.max(el.scrollHeight, el.offsetHeight, document.body ? document.body.scrollHeight : 0));
+    /* Mobile confirmation: the frame never shrinks below its previous height (scrollHeight >= viewport),
+       so after a tall step-4 error state the compact confirmation would keep that height. Measure the content itself. */
+    if(document.body && document.querySelector('.doneview') && window.matchMedia('(max-width:400px)').matches){
+      h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight));
+    }
     try{ window.parent.postMessage({type:'st-height', height:h}, '*'); }catch(e){}
   }
   function render(){
