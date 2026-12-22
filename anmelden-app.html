@@ -395,6 +395,27 @@
     .doneview .share .btns2 .btn.wa{font-size:12.5px}
     .doneview .share .btns2 .btn.wa svg{width:16px;height:16px;flex-basis:16px}
   }
+
+  /* ===== Video-Anleitung Card (Step 1 only) ===== */
+  .vidcard{margin-top:22px;padding:18px;display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:center}
+  .vidcard .vinfo{min-width:0}
+  .vidcard .veyb{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--olive)}
+  .vidcard h3{font-family:var(--sans);font-weight:600;font-size:19px;line-height:1.25;color:var(--dark);margin-top:4px}
+  .vidcard p{font-size:14px;color:var(--grey);line-height:1.5;margin-top:8px}
+  .vidcard .vmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .vidcard .vmeta span{font-size:12px;color:var(--dark);background:var(--cream2);border-radius:20px;padding:5px 10px;font-weight:500}
+  .vidcard .vframe{width:100%;max-width:280px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--sand);background:var(--cream);box-shadow:0 8px 24px rgba(61,58,54,.14)}
+  .vidcard video{display:block;width:100%;height:100%;object-fit:cover;background:var(--cream)}
+  @media (max-width:640px){
+    .vidcard{grid-template-columns:1fr;gap:14px;padding:16px}
+    .vidcard h3{font-size:17.5px}
+    .vidcard .vframe{max-width:244px}
+  }
+  @media (max-width:400px){
+    .vidcard{margin-top:16px;padding:14px}
+    .vidcard .vframe{max-width:236px}
+  }
+
 </style>
 </head>
 <body>
@@ -408,6 +429,7 @@
      other languages are an aid.
      Legal: the German submit label stays «Zahlungspflichtig anmelden».
      Have a lawyer review this wording before real (paid) launch. */
+    (function(){ const V = {"de":{"vid_eyb":"Video-Anleitung","vid_title":"So funktioniert die Anmeldung","vid_sub":"In gut einer Minute zeigen wir dir Schritt für Schritt, wie du deinen Trainingsplatz buchst.","vid_dur":"Ca. 1 Min.","vid_audio":"Mit Ton (Deutsch)"},"en":{"vid_eyb":"Video Guide","vid_title":"How registration works","vid_sub":"In just over a minute we show you step by step how to book your training spot.","vid_dur":"Approx. 1 min","vid_audio":"Audio in German"},"tr":{"vid_eyb":"Video Rehber","vid_title":"Kayıt nasıl yapılır?","vid_sub":"Yaklaşık bir dakikada antrenman yerini adım adım nasıl seçeceğini gösteriyoruz.","vid_dur":"Yaklaşık 1 dk","vid_audio":"Almanca sesli"},"ja":{"vid_eyb":"動画ガイド","vid_title":"申し込み手順のご案内","vid_sub":"約1分で予約の流れをステップごとに確認できます。","vid_dur":"約1分","vid_audio":"音声あり（ドイツ語）"},"zh":{"vid_eyb":"视频指南","vid_title":"如何完成报名","vid_sub":"约一分钟逐步演示如何预订训练名额。","vid_dur":"约1分钟","vid_audio":"德语配音"},"uk":{"vid_eyb":"Відеоінструкція","vid_title":"Як проходить реєстрація","vid_sub":"За одну хвилину крок за кроком покажемо, як забронювати місце на тренуванні.","vid_dur":"Бл. 1 хв","vid_audio":"Зі звуком (німецькою)"},"ru":{"vid_eyb":"Видеоинструкция","vid_title":"Как проходит регистрация","vid_sub":"За одну минуту шаг за шагом покажем, как забронировать место на тренировке.","vid_dur":"Ок. 1 мин","vid_audio":"Со звуком (немецкий)"}}; Object.keys(V).forEach(k => { if(I18N[k]) Object.assign(I18N[k], V[k]); }); })();
   const LANGS = ['de','en','tr','ja','zh','uk','ru']; /* gleiche Liste wie lang-switch.js */
   const LANG_META = {
     de:{locale:'de-DE', html:'de', label:'DE', name:'Deutsch'},
@@ -746,7 +768,7 @@
       const freeTxt = free===1 ? t('free_1') : t('free_n',{n:free});
       h += `<button class="card club" data-club="${c}"><span class="mono logo" translate="no"><img src="${CLUBS[c].logo}" alt="${CLUBS[c].short}"></span><span><span class="t">${cn(c)}</span><span class="d">${CLUBS[c].days.map(d => dayShort(d)).join(', ')} · ${price} ${t('per_person')}</span><span class="free">${freeTxt}</span></span><span class="chev">›</span></button>`;
     });
-    return h + `</div><div class="facts"><span>${t('fact_max')}</span><span>${t('fact_dur')}</span><span>${t('fact_until',{date:closeShort()})}</span></div><details class="more"><summary>${t('more')}</summary><p>${t('hours_info')}</p><p>${t('season_info',{start:fmtU(SEASON_START), end:fmtU(SEASON_END), bfrom:breakFrom(), bto:breakTo()})}</p></details></section>`;
+    return h + `</div><div class="facts"><span>${t('fact_max')}</span><span>${t('fact_dur')}</span><span>${t('fact_until',{date:closeShort()})}</span></div><details class="more"><summary>${t('more')}</summary><p>${t('hours_info')}</p><p>${t('season_info',{start:fmtU(SEASON_START), end:fmtU(SEASON_END), bfrom:breakFrom(), bto:breakTo()})}</p></details><div class="card vidcard" aria-label="${t('vid_title')}"><div class="vinfo"><span class="veyb">${t('vid_eyb')}</span><h3>${t('vid_title')}</h3><p>${t('vid_sub')}</p><div class="vmeta"><span>${t('vid_dur')}</span><span>${t('vid_audio')}</span></div></div><div class="vframe"><video controls playsinline preload="metadata" poster="img/anmeldung-video-poster.jpg"><source src="video/anmeldung-de.mp4" type="video/mp4"></video></div></div></section>`;
   }
   function slotCard(s){
     const o = occ(s.id), tag = groupTag(o.tag);
