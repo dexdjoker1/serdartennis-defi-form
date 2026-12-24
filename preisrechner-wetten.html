@@ -224,14 +224,16 @@ ru:{"lang_label":"Выбрать язык","eyebrow":"Калькулятор ц�
   var GUEST  = {1:6000, 2:3000, 3:2000, 4:1500};
   // HTV Nichtmitglieder: 15 € Platzgebühr (geteilt durch die Gruppe); Wetten bleibt bei 10 €
   var HTV_GUEST = {1:6500, 2:3250, 3:2167, 4:1625};
-  var WEEKS = 20;
+  // Trainingswochen je Verein (Sommersaison 2027): Heerdter TV 19, SV Union Wetten 20
+  var WEEKS_BY_CLUB = { htv:19, wet:20 };
+  var weeksOf = function(club){ return WEEKS_BY_CLUB[club] || 20; };
   var s = { club:'wet', mem:'ja', size:'4' };
 
   function eur(c){ return eurFmt(c); }
   function calc(st){
     var member = st.club==='htv' && st.mem==='ja';
     var pp = (member ? MEMBER : st.club==='htv' ? HTV_GUEST : GUEST)[st.size];
-    return { member:member, pp:pp, total:pp*WEEKS };
+    return { member:member, pp:pp, total:pp*weeksOf(st.club) };
   }
   window.__calc = function(club,mem,size){ var r = calc({club:club,mem:mem,size:String(size)}); return {pp:eur(r.pp), total:eur(r.total), member:r.member}; };
 
@@ -247,7 +249,7 @@ ru:{"lang_label":"Выбрать язык","eyebrow":"Калькулятор ц�
     document.getElementById('memSeg').classList.toggle('hide', wet);
     document.getElementById('memInfo').classList.toggle('hide', !wet);
     document.getElementById('memLbl').innerHTML = wet ? stEsc(T('mem')) : T('mem_q',{club:'<span translate="no">Heerdter TV</span>'});
-    applyStatic(); document.getElementById('basis').textContent = T('basis',{n:WEEKS});
+    applyStatic(); document.getElementById('basis').textContent = T('basis',{n:weeksOf(s.club)});
     var r = calc(s);
     var res = document.getElementById('res');
     function apply(){
