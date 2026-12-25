@@ -416,6 +416,10 @@
     .vidcard{margin-top:16px;padding:14px}
     .vidcard .vframe{max-width:236px}
   }
+  /* 320px Wix mobile iframe (1560px): keep Step 1 + video card inside when "Mehr Infos" is open */
+  @media (max-width:400px){
+    details.more[open] ~ .vidcard .vframe{max-width:144px}
+  }
 
 </style>
 </head>
