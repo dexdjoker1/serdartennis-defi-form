@@ -53,6 +53,18 @@
 .langmenu button.on{background:var(--cream,#F3E8D8);color:var(--olive,#5E6D55)}
 .langmenu button:hover{background:var(--cream,#F3E8D8)}
 @media (max-width:640px){.langbtn{font-size:11.5px;padding:4px 9px 4px 7px}}
+  /* Club switch + season notes (Sommersaison 2027 je Verein, 24.12.2026) */
+  .clubsw{display:flex;gap:8px;margin-top:18px}
+  .clubsw button{flex:1;max-width:240px;font:inherit;font-size:15px;font-weight:400;color:var(--dark);background:var(--cream);border:1px solid var(--sand);border-radius:8px;height:44px;cursor:pointer;transition:all .2s;white-space:nowrap;padding:0 6px}
+  .clubsw button:hover{border-color:var(--olive)}
+  .clubsw button.on{background:var(--olive);border-color:var(--olive);color:#fff;font-family:Poppins,sans-serif;font-weight:600;font-size:14px}
+  .clubsw button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(94,109,85,.25)}
+  .b-nach{background:var(--tan);color:#fff}
+  .row.train{height:96px}
+  .row.train.sat{height:114px}
+  .cap.b2{top:76px}
+  .cap.b3{top:94px}
+  @media (max-width:640px){.clubsw{margin-top:14px}.clubsw button{max-width:none;font-size:14px}}
   /* Mobile list */
   .vl{display:none}
   @media (max-width:640px){
@@ -136,13 +148,17 @@
         <div class="eyebrow" data-i18n="eyebrow">HTV Saisonkalender</div>
         <h2 data-i18n="title">Sommersaison 2027</h2>
       </div>
-      <div class="stat"><b>20</b><span data-i18n="weeks_lbl">Trainingswochen</span></div>
+      <div class="stat"><b id="wkNum">19</b><span data-i18n="weeks_lbl">Trainingswochen</span></div>
+    </div>
+    <div class="clubsw" id="clubsw" role="tablist">
+      <button type="button" role="tab" data-club="htv" class="on" aria-selected="true" translate="no">Heerdter TV</button>
+      <button type="button" role="tab" data-club="wet" aria-selected="false" translate="no">SV Union Wetten</button>
     </div>
 
     <div class="tl" id="tl">
       <div class="grid" id="grid"></div>
       <div class="months" id="months"></div>
-      <div class="row" id="rowTrain"><div class="rlabel" data-i18n="r_train">Training</div></div>
+      <div class="row train" id="rowTrain"><div class="rlabel" data-i18n="r_train">Training</div></div>
       <div class="row" id="rowLiga" style="height:94px"><div class="rlabel" translate="no">Defi Liga</div></div>
     </div>
     <div class="legend">
@@ -200,27 +216,27 @@ function stFit(sel,ratio){
   });
 }
 var I18N={
-de:{lang_label:'Sprache wählen',eyebrow:'HTV Saisonkalender',title:'Sommersaison 2027',weeks_lbl:'Trainingswochen',r_train:'Training',lg_train:'Training, 1x pro Woche',lg_play:'Playoffs der Top 8',lg_final:'Finale beim Vereinsfest {fest}',
- wk:'{n} Wochen',pause_s:'Sommerpause',pause:'Pause',range:'{a} bis {b}',cap_start:'<strong>{d}</strong> Start',cap_resume:'<strong>{d}</strong> weiter',cap_end:'<strong>{d}</strong> Ende',cap_liga:'Start <strong>Anfang Mai</strong>',cap_play:'<strong>Playoffs</strong>',cap_final:'<strong>Finale</strong>',
- m_start:'Start Training',m_early_may:'Anfang Mai',m_liga:'Start Defi Liga',m_resume:'Weiter (5. Ferienwoche)',m_play:'Letzte 2 Septemberwochen',m_final:'Finale',m_fest:'Vereinsfest {fest}',m_end:'Saisonende'},
-en:{lang_label:'Choose language',eyebrow:'HTV season calendar',title:'Summer season 2027',weeks_lbl:'training weeks',r_train:'Training',lg_train:'Training, once a week',lg_play:'Top 8 playoffs',lg_final:'Final at the club festival {fest}',
- wk:'{n} weeks',pause_s:'Summer break',pause:'Break',range:'{a} to {b}',cap_start:'<strong>{d}</strong> start',cap_resume:'<strong>{d}</strong> resumes',cap_end:'<strong>{d}</strong> end',cap_liga:'Start <strong>early May</strong>',cap_play:'<strong>Playoffs</strong>',cap_final:'<strong>Final</strong>',
- m_start:'Training starts',m_early_may:'Early May',m_liga:'Defi Liga starts',m_resume:'Resumes (5th holiday week)',m_play:'Last 2 weeks of September',m_final:'Final',m_fest:'Club festival {fest}',m_end:'End of season'},
-tr:{lang_label:'Dil seçin',eyebrow:'HTV Sezon takvimi',title:'2027 Yaz Sezonu',weeks_lbl:'antrenman haftası',r_train:'Antrenman',lg_train:'Antrenman, haftada 1 kez',lg_play:'İlk 8 play-off',lg_final:'Final, {fest} kulüp şenliğinde',
- wk:'{n} hafta',pause_s:'Yaz arası',pause:'Ara',range:'{a} – {b}',cap_start:'<strong>{d}</strong> başlangıç',cap_resume:'<strong>{d}</strong> devam',cap_end:'<strong>{d}</strong> bitiş',cap_liga:'Başlangıç <strong>Mayıs başı</strong>',cap_play:'<strong>Play-off</strong>',cap_final:'<strong>Final</strong>',
- m_start:'Antrenman başlıyor',m_early_may:'Mayıs başı',m_liga:'Defi Liga başlıyor',m_resume:'Devam (tatilin 5. haftası)',m_play:'Eylül’ün son 2 haftası',m_final:'Final',m_fest:'{fest} kulüp şenliği',m_end:'Sezon sonu'},
-ja:{lang_label:'言語を選択',eyebrow:'HTV シーズンカレンダー',title:'2027年 夏シーズン',weeks_lbl:'トレーニング週数',r_train:'トレーニング',lg_train:'トレーニング（週1回）',lg_play:'上位8名のプレーオフ',lg_final:'クラブ祭「{fest}」で決勝',
- wk:'{n}週間',pause_s:'夏季休業',pause:'休止',range:'{a}〜{b}',cap_start:'<strong>{d}</strong> 開始',cap_resume:'<strong>{d}</strong> 再開',cap_end:'<strong>{d}</strong> 終了',cap_liga:'<strong>5月上旬</strong> 開始',cap_play:'<strong>プレーオフ</strong>',cap_final:'<strong>決勝</strong>',
- m_start:'トレーニング開始',m_early_may:'5月上旬',m_liga:'Defi Liga開始',m_resume:'再開（夏休み5週目）',m_play:'9月の最後の2週間',m_final:'決勝',m_fest:'クラブ祭「{fest}」',m_end:'シーズン終了'},
-zh:{lang_label:'选择语言',eyebrow:'HTV 赛季日历',title:'2027年夏季赛季',weeks_lbl:'个训练周',r_train:'训练',lg_train:'训练，每周1次',lg_play:'前8名季后赛',lg_final:'决赛在俱乐部节日{fest}上举行',
- wk:'{n}周',pause_s:'夏季停课',pause:'暂停',range:'{a}至{b}',cap_start:'<strong>{d}</strong> 开始',cap_resume:'<strong>{d}</strong> 恢复',cap_end:'<strong>{d}</strong> 结束',cap_liga:'<strong>5月初</strong> 开始',cap_play:'<strong>季后赛</strong>',cap_final:'<strong>决赛</strong>',
- m_start:'训练开始',m_early_may:'5月初',m_liga:'Defi Liga开赛',m_resume:'恢复训练（暑假第5周）',m_play:'9月最后两周',m_final:'决赛',m_fest:'俱乐部节日 {fest}',m_end:'赛季结束'},
-uk:{lang_label:'Обрати мову',eyebrow:'HTV Календар сезону',title:'Літній сезон 2027',weeks_lbl:'тижнів тренувань',r_train:'Тренування',lg_train:'Тренування, 1 раз на тиждень',lg_play:'Плей-оф для топ-8',lg_final:'Фінал на клубному святі {fest}',
- wk:'{n} тижнів',pause_s:'Літня перерва',pause:'Перерва',range:'з {a} по {b}',cap_start:'<strong>{d}</strong> старт',cap_resume:'<strong>{d}</strong> продовження',cap_end:'<strong>{d}</strong> кінець',cap_liga:'Старт <strong>на початку травня</strong>',cap_play:'<strong>Плей-оф</strong>',cap_final:'<strong>Фінал</strong>',
- m_start:'Початок тренувань',m_early_may:'Початок травня',m_liga:'Старт Defi Liga',m_resume:'Далі (5-й тиждень канікул)',m_play:'Останні 2 тижні вересня',m_final:'Фінал',m_fest:'Клубне свято {fest}',m_end:'Кінець сезону'},
-ru:{"lang_label":"Выбрать язык","eyebrow":"Сезонный календарь HTV","title":"Летний сезон 2027","weeks_lbl":"недель тренировок","r_train":"Тренировки","lg_train":"Тренировки, 1 раз в неделю","lg_play":"Плей-офф топ-8","lg_final":"Финал на клубном празднике {fest}","wk":"{n} недель","pause_s":"Летний перерыв","pause":"Перерыв","range":"с {a} по {b}","cap_start":"<strong>{d}</strong> старт","cap_resume":"<strong>{d}</strong> продолжение","cap_end":"<strong>{d}</strong> конец","cap_liga":"Старт <strong>в начале мая</strong>","cap_play":"<strong>Плей-офф</strong>","cap_final":"<strong>Финал</strong>","m_start":"Старт тренировок","m_early_may":"Начало мая","m_liga":"Старт Defi Liga","m_resume":"Продолжение (5-я неделя каникул)","m_play":"Последние 2 недели сентября","m_final":"Финал","m_fest":"Клубный праздник {fest}","m_end":"Конец сезона"}
+de:{"lang_label":"Sprache wählen","eyebrow":"HTV Saisonkalender","title":"Sommersaison 2027","weeks_lbl":"Trainingswochen","r_train":"Training","lg_train":"Training, 1x pro Woche","lg_play":"Playoffs der Top 8","lg_final":"Finale beim Vereinsfest {fest}","wk":"{n} Wochen","pause_s":"Sommerpause","pause":"Pause","range":"{a} bis {b}","cap_start":"<strong>{d}</strong> Start","cap_resume":"<strong>{d}</strong> weiter","cap_end":"<strong>{d}</strong> Ende","cap_liga":"Start <strong>Anfang Mai</strong>","cap_play":"<strong>Playoffs</strong>","cap_final":"<strong>Finale</strong>","m_start":"Start Training","m_early_may":"Anfang Mai","m_liga":"Start Defi Liga","m_resume":"Weiter (5. Ferienwoche)","m_play":"Letzte 2 Septemberwochen","m_saisonfinale":"Saisonfinale","m_final":"Finale","m_fest":"Vereinsfest {fest}","m_end":"Saisonende","nachhol":"Nachholwochen","nachhol_n":"{a} – {b} (2 Wochen)","sat_end":"Samstagsgruppen bis {d}","pause_w":"{p} Wochen Pause","resume_6":"Weiter (6. Ferienwoche)","resume":"Weiter"},
+en:{"lang_label":"Choose language","eyebrow":"HTV season calendar","title":"Summer season 2027","weeks_lbl":"training weeks","r_train":"Training","lg_train":"Training, once a week","lg_play":"Top 8 playoffs","lg_final":"Final at the club festival {fest}","wk":"{n} weeks","pause_s":"Summer break","pause":"Break","range":"{a} to {b}","cap_start":"<strong>{d}</strong> start","cap_resume":"<strong>{d}</strong> resumes","cap_end":"<strong>{d}</strong> end","cap_liga":"Start <strong>early May</strong>","cap_play":"<strong>Playoffs</strong>","cap_final":"<strong>Final</strong>","m_start":"Training starts","m_early_may":"Early May","m_liga":"Defi Liga starts","m_resume":"Resumes (5th holiday week)","m_play":"Last 2 weeks of September","m_saisonfinale":"Season finale","m_final":"Final","m_fest":"Club festival {fest}","m_end":"End of season","nachhol":"Make-up weeks","nachhol_n":"{a} – {b} (2 weeks)","sat_end":"Saturday groups until {d}","pause_w":"{p} weeks break","resume_6":"Resumes (6th holiday week)","resume":"Resumes"},
+tr:{"lang_label":"Dil seçin","eyebrow":"HTV Sezon takvimi","title":"2027 Yaz Sezonu","weeks_lbl":"antrenman haftası","r_train":"Antrenman","lg_train":"Antrenman, haftada 1 kez","lg_play":"İlk 8 play-off","lg_final":"Final, {fest} kulüp şenliğinde","wk":"{n} hafta","pause_s":"Yaz arası","pause":"Ara","range":"{a} – {b}","cap_start":"<strong>{d}</strong> başlangıç","cap_resume":"<strong>{d}</strong> devam","cap_end":"<strong>{d}</strong> bitiş","cap_liga":"Başlangıç <strong>Mayıs başı</strong>","cap_play":"<strong>Play-off</strong>","cap_final":"<strong>Final</strong>","m_start":"Antrenman başlıyor","m_early_may":"Mayıs başı","m_liga":"Defi Liga başlıyor","m_resume":"Devam (tatilin 5. haftası)","m_play":"Eylül’ün son 2 haftası","m_saisonfinale":"Sezon finali","m_final":"Final","m_fest":"{fest} kulüp şenliği","m_end":"Sezon sonu","nachhol":"Telafi haftaları","nachhol_n":"{a} – {b} (2 hafta)","sat_end":"Cumartesi grupları {d} tarihine kadar","pause_w":"{p} hafta ara","resume_6":"Devam (tatilin 6. haftası)","resume":"Devam"},
+ja:{"lang_label":"言語を選択","eyebrow":"HTV シーズンカレンダー","title":"2027年 夏シーズン","weeks_lbl":"トレーニング週数","r_train":"トレーニング","lg_train":"トレーニング（週1回）","lg_play":"上位8名のプレーオフ","lg_final":"クラブ祭「{fest}」で決勝","wk":"{n}週間","pause_s":"夏季休業","pause":"休止","range":"{a}〜{b}","cap_start":"<strong>{d}</strong> 開始","cap_resume":"<strong>{d}</strong> 再開","cap_end":"<strong>{d}</strong> 終了","cap_liga":"<strong>5月上旬</strong> 開始","cap_play":"<strong>プレーオフ</strong>","cap_final":"<strong>決勝</strong>","m_start":"トレーニング開始","m_early_may":"5月上旬","m_liga":"Defi Liga開始","m_resume":"再開（夏休み5週目）","m_play":"9月の最後の2週間","m_saisonfinale":"シーズンフィナーレ","m_final":"決勝","m_fest":"クラブ祭「{fest}」","m_end":"シーズン終了","nachhol":"振替週","nachhol_n":"{a}〜{b}（2週間）","sat_end":"土曜日グループは{d}まで","pause_w":"{p}週間休止","resume_6":"再開（夏休み6週目）","resume":"再開"},
+zh:{"lang_label":"选择语言","eyebrow":"HTV 赛季日历","title":"2027年夏季赛季","weeks_lbl":"个训练周","r_train":"训练","lg_train":"训练，每周1次","lg_play":"前8名季后赛","lg_final":"决赛在俱乐部节日{fest}上举行","wk":"{n}周","pause_s":"夏季停课","pause":"暂停","range":"{a}至{b}","cap_start":"<strong>{d}</strong> 开始","cap_resume":"<strong>{d}</strong> 恢复","cap_end":"<strong>{d}</strong> 结束","cap_liga":"<strong>5月初</strong> 开始","cap_play":"<strong>季后赛</strong>","cap_final":"<strong>决赛</strong>","m_start":"训练开始","m_early_may":"5月初","m_liga":"Defi Liga开赛","m_resume":"恢复训练（暑假第5周）","m_play":"9月最后两周","m_saisonfinale":"赛季决赛","m_final":"决赛","m_fest":"俱乐部节日 {fest}","m_end":"赛季结束","nachhol":"补课周","nachhol_n":"{a}至{b}（2周）","sat_end":"周六班至{d}","pause_w":"停课{p}周","resume_6":"恢复训练（暑假第6周）","resume":"恢复训练"},
+uk:{"lang_label":"Обрати мову","eyebrow":"HTV Календар сезону","title":"Літній сезон 2027","weeks_lbl":"тижнів тренувань","r_train":"Тренування","lg_train":"Тренування, 1 раз на тиждень","lg_play":"Плей-оф для топ-8","lg_final":"Фінал на клубному святі {fest}","wk":"{n} тижнів","pause_s":"Літня перерва","pause":"Перерва","range":"з {a} по {b}","cap_start":"<strong>{d}</strong> старт","cap_resume":"<strong>{d}</strong> продовження","cap_end":"<strong>{d}</strong> кінець","cap_liga":"Старт <strong>на початку травня</strong>","cap_play":"<strong>Плей-оф</strong>","cap_final":"<strong>Фінал</strong>","m_start":"Початок тренувань","m_early_may":"Початок травня","m_liga":"Старт Defi Liga","m_resume":"Далі (5-й тиждень канікул)","m_play":"Останні 2 тижні вересня","m_saisonfinale":"Фінал сезону","m_final":"Фінал","m_fest":"Клубне свято {fest}","m_end":"Кінець сезону","nachhol":"Тижні відпрацювання","nachhol_n":"з {a} по {b} (2 тижні)","sat_end":"Суботні групи до {d}","pause_w":"{p} тижнів перерви","resume_6":"Далі (6-й тиждень канікул)","resume":"Далі"},
+ru:{"lang_label":"Выбрать язык","eyebrow":"Сезонный календарь HTV","title":"Летний сезон 2027","weeks_lbl":"недель тренировок","r_train":"Тренировки","lg_train":"Тренировки, 1 раз в неделю","lg_play":"Плей-офф топ-8","lg_final":"Финал на клубном празднике {fest}","wk":"{n} недель","pause_s":"Летний перерыв","pause":"Перерыв","range":"с {a} по {b}","cap_start":"<strong>{d}</strong> старт","cap_resume":"<strong>{d}</strong> продолжение","cap_end":"<strong>{d}</strong> конец","cap_liga":"Старт <strong>в начале мая</strong>","cap_play":"<strong>Плей-офф</strong>","cap_final":"<strong>Финал</strong>","m_start":"Старт тренировок","m_early_may":"Начало мая","m_liga":"Старт Defi Liga","m_resume":"Продолжение (5-я неделя каникул)","m_play":"Последние 2 недели сентября","m_saisonfinale":"Финал сезона","m_final":"Финал","m_fest":"Клубный праздник {fest}","m_end":"Конец сезона","nachhol":"Недели отработки","nachhol_n":"с {a} по {b} (2 недели)","sat_end":"Субботние группы до {d}","pause_w":"{p} недель перерыва","resume_6":"Продолжение (6-я неделя каникул)","resume":"Продолжение"}
 };
 
+  /* Sommersaison 2027 je Verein (Serdar, 24.12.2026). Defi-Liga-Balken bleiben unverändert. */
+  var CLUBS_K = {
+    htv:{weeks:19, a1:[4,26], b1:[7,18], w1:12, pause:[7,19], pauseEnd:[8,22], pauseWeeks:5, resume:[8,23], w2:7, end:[10,10], satEnd:[10,9], resumeKey:'resume_6', nach:[[10,11],[10,24]]},
+    wet:{weeks:20, a1:[4,5],  b1:[7,18], w1:15, pause:[7,19], pauseEnd:[8,29], pauseWeeks:6, resume:[8,30], w2:5, end:[10,3],  satEnd:null,   resumeKey:'resume',   nach:[[10,4],[10,17]]}
+  };
+  var CLUB = ((location.search.match(/[?&]club=(htv|wet)/)||[])[1]) || 'htv';
+  document.getElementById('clubsw').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-club]'); if(!b) return;
+    CLUB=b.getAttribute('data-club');
+    document.querySelectorAll('#clubsw button').forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected', on); });
+    render();
+  });
   var Y = 2027, START = Date.UTC(Y,3,1), END = Date.UTC(Y,10,1);
   var SPAN = END - START;
   function p(m,d){ return (Date.UTC(Y,m-1,d) - START) / SPAN * 100; }
@@ -249,13 +265,20 @@ ru:{"lang_label":"Выбрать язык","eyebrow":"Сезонный кале�
       if(i>0) grid.appendChild(el('i','', 'left:'+l+'%'));
     }
     var DL='<span translate="no">Defi Liga</span>';
-    bar(T_,'b-train',[4,26],[7,18],stEsc(T('wk',{n:12})));
-    bar(T_,'b-pause',[7,19],[8,15],stEsc(T('pause_s')));
-    bar(T_,'b-train',[8,16],[10,7],stEsc(T('wk',{n:8})));
-    cap(T_,'t',[4,26],T('cap_start',{d:dm(4,26)}));
-    cap(T_,'bt',[7,19],T('range',{a:dm(7,19),b:dm(8,15)}));
-    cap(T_,'t',[8,16],T('cap_resume',{d:dm(8,16)}));
-    cap(T_,'bt',[10,8],T('cap_end',{d:dm(10,7)}),'r');
+    var C = CLUBS_K[CLUB];
+    T_.classList.toggle('sat',!!C.satEnd);
+    document.getElementById('wkNum').textContent = C.weeks;
+    document.querySelector('.eyebrow').textContent = CLUB==='wet' ? 'SV Union Wetten' : 'Heerdter TV';
+    bar(T_,'b-train',C.a1,C.b1,stEsc(T('wk',{n:C.w1})));
+    bar(T_,'b-pause',C.pause,[C.resume[0],C.resume[1]-1],stEsc(T('pause_s')));
+    bar(T_,'b-train',C.resume,C.end,stEsc(T('wk',{n:C.w2})));
+    cap(T_,'t',C.a1,T('cap_start',{d:dm(C.a1[0],C.a1[1])}));
+    cap(T_,'bt',C.pause,T('range',{a:dm(C.pause[0],C.pause[1]),b:dm(C.pauseEnd[0],C.pauseEnd[1])}));
+    cap(T_,'t',C.resume,T('cap_resume',{d:dm(C.resume[0],C.resume[1])}));
+    cap(T_,'bt',[C.end[0],C.end[1]+1],T('cap_end',{d:dm(C.end[0],C.end[1])}),'r');
+    bar(T_,'b-nach',C.nach[0],C.nach[1],'');
+    cap(T_,'b2',[C.nach[0][0],C.nach[1][1]+1],stEsc(T('nachhol'))+': '+T('range',{a:dm(C.nach[0][0],C.nach[0][1]),b:dm(C.nach[1][0],C.nach[1][1])}),'r');
+    if(C.satEnd) cap(T_,'b3',C.end,stEsc(T('sat_end',{d:dm(C.satEnd[0],C.satEnd[1])})),'r');
     bar(L,'b-liga',[5,3],[7,18],DL);
     bar(L,'b-pause',[7,19],[8,15],stEsc(T('pause')));
     bar(L,'b-liga',[8,16],[9,16],DL);
@@ -264,17 +287,18 @@ ru:{"lang_label":"Выбрать язык","eyebrow":"Сезонный кале�
     cap(L,'t',[9,24],T('cap_play'),'c');
     var fx = p(10,6);
     L.appendChild(el('div','flag','left:calc('+fx+'% - 17px)','<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'));
-    cap(L,'bt',[10,6],T('cap_final')+'<br>'+FEST,'c');
-    document.getElementById('lgFinal').innerHTML=T('lg_final',{fest:FEST});
+    cap(L,'bt',[10,6],T('cap_final')+'<br>'+(CLUB==='wet'?stEsc(T('m_saisonfinale')):FEST),'c');
+    document.getElementById('lgFinal').innerHTML=CLUB==='wet'?stEsc(T('m_saisonfinale')):T('lg_final',{fest:FEST});
     function it(cls,mo,dot,b,sp){ return '<div class="it'+(cls?' '+cls:'')+'"><div class="mo">'+mo+'</div><div><div class="dot" style="background:var(--'+dot+')"></div></div><div class="txt"><b>'+b+'</b><span>'+sp+'</span></div></div>'; }
     document.getElementById('vl').innerHTML=
-      it('',mon(4,'short'),'olive',dm(4,26),stEsc(T('m_start')))+
+      it('',mon(C.a1[0],'short'),'olive',dm(C.a1[0],C.a1[1]),stEsc(T('m_start')))+
       it('',mon(5,'short'),'tan',stEsc(T('m_early_may')),T('m_liga').replace('Defi Liga',DL))+
-      it('pause',mon(7,'short'),'sand',T('range',{a:dm(7,19),b:dm(8,15)}),stEsc(T('pause_s')))+
-      it('',mon(8,'short'),'olive',dm(8,16),stEsc(T('m_resume')))+
+      it('pause',mon(7,'short'),'sand',T('range',{a:dm(C.pause[0],C.pause[1]),b:dm(C.pauseEnd[0],C.pauseEnd[1])}),stEsc(T('pause_s'))+' · '+stEsc(T('pause_w',{p:C.pauseWeeks})))+
+      it('',mon(C.resume[0],'short'),'olive',dm(C.resume[0],C.resume[1]),stEsc(T(C.resumeKey)))+
       it('',mon(9,'short'),'dark',stEsc(T('lg_play')),stEsc(T('m_play')))+
-      it('','&nbsp;','gold',stEsc(T('m_final')),T('m_fest',{fest:FEST}))+
-      it('last',mon(10,'short'),'olive',dm(10,7),stEsc(T('m_end')));
+      it('','&nbsp;','gold',stEsc(T('m_final')),CLUB==='wet'?stEsc(T('m_saisonfinale')):T('m_fest',{fest:FEST}))+
+      it('last',mon(C.end[0],'short'),'olive',dm(C.end[0],C.end[1]),stEsc(T('m_end'))+(C.satEnd?' · '+stEsc(T('sat_end',{d:dm(C.satEnd[0],C.satEnd[1])})):''))+
+      it('last nachhol',mon(C.nach[0][0],'short'),'tan',stEsc(T('nachhol')),T('nachhol_n',{a:dm(C.nach[0][0],C.nach[0][1]),b:dm(C.nach[1][0],C.nach[1][1])}));
     fitList();
     stPostHeight();
   }
